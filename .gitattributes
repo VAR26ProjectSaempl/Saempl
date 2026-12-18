@@ -1,0 +1,4 @@
+# Normalise text files to LF line endings
+* text=auto eol=lf
+
+*.png binary

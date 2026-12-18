@@ -15,13 +15,6 @@ endif()
 
 add_subdirectory(JUCE)
 
-option(SAEMPL_BUILD_STANDALONE "Build the Standalone app in addition to the plugins" ON)
-
-set(SAEMPL_FORMATS AU VST3)
-if(SAEMPL_BUILD_STANDALONE)
-    list(APPEND SAEMPL_FORMATS Standalone)
-endif()
-
 # ==================================================================================================
 # Plugin target
 
@@ -35,9 +28,7 @@ juce_add_plugin(Saempl
     DESCRIPTION "Advanced Sample Library Manager"
     PLUGIN_MANUFACTURER_CODE BLAU
     PLUGIN_CODE SMPL
-    FORMATS
-    # AU VST3
-    STANDALONE
+    FORMATS AU VST3 Standalone
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
@@ -76,6 +67,12 @@ target_compile_definitions(Saempl
         JUCE_WEB_BROWSER=0
         JUCE_USE_CURL=0)
 
+# Must be linked after juce_recommended_warning_flags so these come later on the command line.
+# double->float and int->float precision loss is harmless for GUI/DSP values.
+# Float->int truncation (-Wfloat-conversion) stays enabled.
+add_library(SaemplWarningOverrides INTERFACE)
+target_compile_options(SaemplWarningOverrides INTERFACE -Wno-implicit-float-conversion)
+
 target_link_libraries(Saempl
     PRIVATE
         SaemplBinaryData
@@ -97,4 +94,5 @@ target_link_libraries(Saempl
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
         # juce::juce_recommended_warning_flags
+        SaemplWarningOverrides
     )

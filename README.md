@@ -67,8 +67,17 @@ git clone --recursive https://github.com/jonasblome/Saempl.git
 # or, in an existing clone:
 git submodule update --init --recursive
 
-cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release   # or -G Xcode
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
 This builds the AU, VST3 and Standalone versions (pass `-DSAEMPL_BUILD_STANDALONE=OFF` to skip the Standalone app). The plugins are copied to `~/Library/Audio/Plug-Ins` automatically.
+
+### Xcode project
+
+To develop in Xcode, generate a project into its own build folder:
+
+```sh
+cmake -B build-xcode -G Xcode
+open build-xcode/Saempl.xcodeproj
+```

@@ -37,3 +37,8 @@ UI Inspiration/Bildschirmfoto 2023-11-14 um 12.22.59.png
 UI Inspiration/Bildschirmfoto 2023-11-14 um 12.23.13.png
 UI Inspiration/Bildschirmfoto 2023-11-14 um 12.23.46.png
 UI Inspiration/Bildschirmfoto 2023-11-14 um 12.24.59.png
+
+# CMake build output
+build/
+cmake-build-*/
+.DS_Store

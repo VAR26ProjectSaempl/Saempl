@@ -1,0 +1,100 @@
+cmake_minimum_required(VERSION 3.22)
+
+# Must be set before project() to take effect on Apple platforms
+set(CMAKE_OSX_DEPLOYMENT_TARGET "10.13" CACHE STRING "Minimum macOS version")
+
+project(Saempl VERSION 1.0.0 LANGUAGES C CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_EXPORT_COMPILE_COMMANDS ON)
+
+if(NOT EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/CMakeLists.txt")
+    message(FATAL_ERROR "JUCE submodule is missing. Run: git submodule update --init --recursive")
+endif()
+
+add_subdirectory(JUCE)
+
+option(SAEMPL_BUILD_STANDALONE "Build the Standalone app in addition to the plugins" ON)
+
+set(SAEMPL_FORMATS AU VST3)
+if(SAEMPL_BUILD_STANDALONE)
+    list(APPEND SAEMPL_FORMATS Standalone)
+endif()
+
+# ==================================================================================================
+# Plugin target
+
+juce_add_plugin(Saempl
+    PRODUCT_NAME "Saempl"
+    VERSION ${PROJECT_VERSION}
+    COMPANY_NAME "Blome Audio"
+    COMPANY_WEBSITE "https://github.com/jonasblome"
+    COMPANY_EMAIL "jonas.blome@gmx.de"
+    BUNDLE_ID "com.BlomeAudio.Saempl"
+    DESCRIPTION "Advanced Sample Library Manager"
+    PLUGIN_MANUFACTURER_CODE BLAU
+    PLUGIN_CODE SMPL
+    FORMATS
+    # AU VST3
+    STANDALONE
+    IS_SYNTH FALSE
+    NEEDS_MIDI_INPUT FALSE
+    NEEDS_MIDI_OUTPUT FALSE
+    IS_MIDI_EFFECT FALSE
+    EDITOR_WANTS_KEYBOARD_FOCUS TRUE
+    AU_MAIN_TYPE kAudioUnitType_Effect
+    VST3_CATEGORIES Fx
+    COPY_PLUGIN_AFTER_BUILD TRUE)
+
+# Lets existing sources keep using #include "JuceHeader.h"
+juce_generate_juce_header(Saempl)
+
+file(GLOB SAEMPL_SOURCES CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Source/*.h")
+
+target_sources(Saempl PRIVATE ${SAEMPL_SOURCES})
+source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/Source" PREFIX "Source" FILES ${SAEMPL_SOURCES})
+
+# ==================================================================================================
+# Binary resources (accessible via BinaryData::<name>)
+
+file(GLOB SAEMPL_ASSETS CONFIGURE_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/Assets/*.png")
+
+juce_add_binary_data(SaemplBinaryData
+    HEADER_NAME BinaryData.h
+    NAMESPACE BinaryData
+    SOURCES ${SAEMPL_ASSETS})
+
+# ==================================================================================================
+
+target_compile_definitions(Saempl
+    PUBLIC
+        JUCE_STRICT_REFCOUNTEDPOINTER=1
+        JUCE_VST3_CAN_REPLACE_VST2=0
+        JUCE_WEB_BROWSER=0
+        JUCE_USE_CURL=0)
+
+target_link_libraries(Saempl
+    PRIVATE
+        SaemplBinaryData
+        juce::juce_audio_basics
+        juce::juce_audio_devices
+        juce::juce_audio_formats
+        juce::juce_audio_plugin_client
+        juce::juce_audio_processors
+        juce::juce_audio_processors_headless
+        juce::juce_audio_utils
+        juce::juce_core
+        juce::juce_data_structures
+        juce::juce_dsp
+        juce::juce_events
+        juce::juce_graphics
+        juce::juce_gui_basics
+        juce::juce_gui_extra
+    PUBLIC
+        juce::juce_recommended_config_flags
+        juce::juce_recommended_lto_flags
+        juce::juce_recommended_warning_flags
+    )

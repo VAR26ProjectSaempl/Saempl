@@ -56,3 +56,19 @@ Press (Keybinding: Space) to playback the loaded audio file or toggle the previe
 Hover over buttons or sliders for tooltips:
 
 ![Tooltip](https://github.com/jonasblome/Saempl/assets/18214770/e0012bee-449c-45fc-9755-bf322df1f9fe)
+
+
+## Building
+
+Sæmpl uses CMake, with JUCE 8 included as a git submodule.
+
+```sh
+git clone --recursive https://github.com/jonasblome/Saempl.git
+# or, in an existing clone:
+git submodule update --init --recursive
+
+cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release   # or -G Xcode
+cmake --build build
+```
+
+This builds the AU, VST3 and Standalone versions (pass `-DSAEMPL_BUILD_STANDALONE=OFF` to skip the Standalone app). The plugins are copied to `~/Library/Audio/Plug-Ins` automatically.

@@ -32,7 +32,7 @@ public:
     SampleGridPanel(SaemplAudioProcessor& inProcessor,
                     SampleItemPanel& inSampleItemPanel,
                     AudioPlayer& inAudioPlayer);
-    ~SampleGridPanel();
+    ~SampleGridPanel() override;
     /**
      Selects a random sample on the grid.
      */
@@ -69,5 +69,5 @@ private:
      */
     void centrePositionInGridViewport(Point<int>& newPosition);
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleGridPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleGridPanel)
 };

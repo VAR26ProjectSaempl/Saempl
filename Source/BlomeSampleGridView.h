@@ -39,7 +39,7 @@ public:
     BlomeSampleGridView(SaemplAudioProcessor& inProcessor,
                         SampleItemPanel& inSampleItemPanel,
                         AudioPlayer& inAudioPlayer);
-    ~BlomeSampleGridView();
+    ~BlomeSampleGridView() override;
     /**
      Clusters the grid by sample item similarity.
      */
@@ -211,5 +211,5 @@ private:
      */
     void editSampleProperties();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeSampleGridView);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeSampleGridView)
 };

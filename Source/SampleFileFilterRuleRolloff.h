@@ -25,7 +25,7 @@ public:
      @param inRulePropertyName the rule's property name.
      */
     SampleFileFilterRuleRolloff(String inRulePropertyName);
-    ~SampleFileFilterRuleRolloff();
+    ~SampleFileFilterRuleRolloff() override;
     bool matches(SampleItem const& inSampleItem) override;
     /**
      @returns the compare value of the rule.
@@ -42,5 +42,5 @@ public:
 private:
     double mCompareValue = 0;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleRolloff);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleRolloff)
 };

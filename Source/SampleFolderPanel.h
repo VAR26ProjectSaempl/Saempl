@@ -37,7 +37,7 @@ public:
     SampleFolderPanel(SaemplAudioProcessor& inProcessor,
                       SampleItemPanel& inSampleItemPanel,
                       AudioPlayer& inAudioPlayer);
-    ~SampleFolderPanel();
+    ~SampleFolderPanel() override;
     bool keyPressed(const KeyPress& key) override;
     /**
      Show the sample in the folder view.
@@ -87,5 +87,5 @@ private:
      */
     void editSampleProperties();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFolderPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFolderPanel)
 };

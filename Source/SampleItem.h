@@ -267,5 +267,5 @@ private:
     bool mPropertyLock = false;
     std::set<String> mLockedProperties = std::set<String>();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleItem);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleItem)
 };

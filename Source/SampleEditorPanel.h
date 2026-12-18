@@ -28,7 +28,7 @@ public:
      */
     SampleEditorPanel(SaemplAudioProcessor& inProcessor,
                       SampleItem* inSampleItem);
-    ~SampleEditorPanel();
+    ~SampleEditorPanel() override;
 
 private:
     SampleItem* sampleItem;

@@ -33,7 +33,7 @@ public:
     BlomeTableViewNavigation(SaemplAudioProcessor& inProcessor,
                              SampleItemPanel& inSampleItemPanel,
                              AudioPlayer& inAudioPlayer);
-    ~BlomeTableViewNavigation();
+    ~BlomeTableViewNavigation() override;
     /**
      Resorts the table with the currently chosen column and direction.
      */
@@ -64,5 +64,5 @@ private:
      */
     void renameSampleFile();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTableViewNavigation);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTableViewNavigation)
 };

@@ -30,7 +30,7 @@ public:
      @param inSampleLibrary the sample library of the current plugin instance.
      */
     BlomeFileFilterRuleViewLoudnessLUFS(SampleFileFilterRuleLoudnessLUFS& inFilterRule, SampleLibrary& inSampleLibrary);
-    ~BlomeFileFilterRuleViewLoudnessLUFS();
+    ~BlomeFileFilterRuleViewLoudnessLUFS() override;
     /**
      @returns the rule linked to the view.
      */
@@ -47,5 +47,5 @@ private:
     void textEditorFocusLost(TextEditor&) override;
     void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewLoudnessLUFS);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewLoudnessLUFS)
 };

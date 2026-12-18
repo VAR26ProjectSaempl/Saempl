@@ -25,7 +25,7 @@ public:
      */
     SampleFileRenamingPanel(SaemplAudioProcessor& inProcessor,
                             String inFilePath);
-    ~SampleFileRenamingPanel();
+    ~SampleFileRenamingPanel() override;
 
 private:
     String originalFilePath;

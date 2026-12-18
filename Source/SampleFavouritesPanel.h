@@ -33,7 +33,7 @@ public:
                           SampleNavigationPanel& inSampleNavigationPanel,
                           SampleItemPanel& inSampleItemPanel,
                           AudioPlayer& inAudioPlayer);
-    ~SampleFavouritesPanel();
+    ~SampleFavouritesPanel() override;
     bool keyPressed(KeyPress const& key) override;
     
 private:
@@ -47,5 +47,5 @@ private:
     void setPanelComponents() override;
     void resizePanelComponents() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFavouritesPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFavouritesPanel)
 };

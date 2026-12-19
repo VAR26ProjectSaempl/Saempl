@@ -28,7 +28,7 @@ juce_add_plugin(Saempl
     DESCRIPTION "Advanced Sample Library Manager"
     PLUGIN_MANUFACTURER_CODE BLAU
     PLUGIN_CODE SMPL
-    FORMATS Standalone
+    FORMATS AU VST3 Standalone
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE

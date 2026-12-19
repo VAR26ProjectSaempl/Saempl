@@ -29,7 +29,7 @@ public:
      @param inProcessor the processor reference of the current plugin instance.
      */
     PanelBase(SaemplAudioProcessor& inProcessor);
-    ~PanelBase();
+    ~PanelBase() override;
     
 protected:
     SaemplAudioProcessor& currentProcessor;
@@ -42,11 +42,13 @@ protected:
     /**
      Initialises the panel's components and adds them to the panel.
      */
-    virtual void setPanelComponents() {};
+    // TODO: make pure virtual?
+    virtual void setPanelComponents() {}
     /**
      Defines how the panel's components are resized when the panel is resized.
      */
-    virtual void resizePanelComponents() {};
+    // TODO: make pure virtual?
+    virtual void resizePanelComponents() {}
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PanelBase);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(PanelBase)
 };

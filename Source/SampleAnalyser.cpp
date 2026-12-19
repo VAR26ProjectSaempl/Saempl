@@ -8,6 +8,7 @@
  */
 
 #include "SampleAnalyser.h"
+#include <cstddef>
 
 SampleAnalyser::SampleAnalyser()
 :
@@ -312,15 +313,17 @@ std::vector<std::vector<float>> SampleAnalyser::calculateTempogram(std::vector<f
     mWindowFunction.fillWindowingTables(tempogramWindowLength + 1, juce::dsp::WindowingFunction<float>::hann);
     std::complex<float> i(0.0, 1.0);
     
+    std::vector<float> noveltyFunctionProjection(noveltyFunction.size());
+    std::vector<float> windowedProjection(static_cast<size_t>(tempogramWindowLength));
+    
     // Project novelty function onto each tempo sinusoid
     for (int t = 0; t < numCyclicTempi; t++)
     {
         std::vector<float> localEstimationsForCurrentTempo;
         localEstimationsForCurrentTempo.resize(numTempogramWindows);
         float beatsPerSample = ((t + lowerCyclicBPMLimit) * 1.0 / 60) / noveltyFunctionSampleRate;
-        float noveltyFunctionProjection[noveltyFunction.size()];
         
-        for (int s = 0; s < noveltyFunction.size(); s++)
+        for (size_t s = 0; s < noveltyFunction.size(); s++)
         {
             noveltyFunctionProjection[s] = (std::exp(-2
                                                      * float (M_PI)
@@ -335,9 +338,8 @@ std::vector<std::vector<float>> SampleAnalyser::calculateTempogram(std::vector<f
         {
             int windowStart = w * tempogramHopLength;
             int windowEnd = windowStart + tempogramWindowLength;
-            float windowedProjection[tempogramWindowLength];
-            std::copy(noveltyFunctionProjection + windowStart, noveltyFunctionProjection + windowEnd, windowedProjection);
-            mWindowFunction.multiplyWithWindowingTable(windowedProjection, tempogramWindowLength);
+            std::copy(noveltyFunctionProjection.begin() + windowStart, noveltyFunctionProjection.begin() + windowEnd, windowedProjection.begin());
+            mWindowFunction.multiplyWithWindowingTable(windowedProjection.data(), tempogramWindowLength);
             
             // Accumulate all windowed values for the current window position
             for (int m = 0; m < tempogramWindowLength; m++)

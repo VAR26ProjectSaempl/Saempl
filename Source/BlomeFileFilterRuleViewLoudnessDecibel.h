@@ -31,7 +31,7 @@ public:
      */
     BlomeFileFilterRuleViewLoudnessDecibel(SampleFileFilterRuleLoudnessDecibel& inFilterRule,
                                            SampleLibrary& inSampleLibrary);
-    ~BlomeFileFilterRuleViewLoudnessDecibel();
+    ~BlomeFileFilterRuleViewLoudnessDecibel() override;
     /**
      @returns the rule linked to the view.
      */
@@ -48,5 +48,5 @@ private:
     void textEditorFocusLost(TextEditor&) override;
     void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewLoudnessDecibel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewLoudnessDecibel)
 };

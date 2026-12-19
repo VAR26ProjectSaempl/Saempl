@@ -30,7 +30,7 @@ public:
      @param inSampleLibrary the sample library of the current plugin instance.
      */
     BlomeFileFilterRuleViewSpectralSpread(SampleFileFilterRuleSpectralSpread& inFilterRule, SampleLibrary& inSampleLibrary);
-    ~BlomeFileFilterRuleViewSpectralSpread();
+    ~BlomeFileFilterRuleViewSpectralSpread() override;
     /**
      @returns the rule linked to the view.
      */
@@ -47,5 +47,5 @@ private:
     void textEditorFocusLost(TextEditor&) override;
     void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewSpectralSpread);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewSpectralSpread)
 };

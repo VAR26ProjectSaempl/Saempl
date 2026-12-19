@@ -35,7 +35,7 @@ public:
      */
     BlomeFileFilterRuleViewBase(SampleFileFilterRuleBase& inFilterRule,
                                 SampleLibrary& inSampleLibrary);
-    virtual ~BlomeFileFilterRuleViewBase();
+    virtual ~BlomeFileFilterRuleViewBase() override;
     /**
      @returns the SampleFileFilterRuleBase linked to the view.
      */
@@ -66,5 +66,5 @@ protected:
     void paint(Graphics& g) override;
     void resized() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewBase);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewBase)
 };

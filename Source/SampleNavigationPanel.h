@@ -35,7 +35,7 @@ public:
     SampleNavigationPanel(SaemplAudioProcessor& inProcessor,
                           SampleItemPanel& inSampleItemPanel,
                           AudioPlayer& inAudioPlayer);
-    ~SampleNavigationPanel();
+    ~SampleNavigationPanel() override;
     /**
      Toggles between showing the library panel, the table panel and the grid panel.
      
@@ -65,5 +65,5 @@ private:
     void setPanelComponents() override;
     void resizePanelComponents() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleNavigationPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleNavigationPanel)
 };

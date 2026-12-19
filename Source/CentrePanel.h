@@ -30,7 +30,7 @@ public:
      @param inProcessor the audio processor of the current plugin instance.
      */
     CentrePanel(SaemplAudioProcessor& inProcessor);
-    ~CentrePanel();
+    ~CentrePanel() override;
     /**
      Toggles between showing the library panel, the table panel and the grid panel.
      
@@ -80,5 +80,5 @@ private:
      */
     void stopSelectedSample();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CentrePanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(CentrePanel)
 };

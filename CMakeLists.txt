@@ -71,7 +71,14 @@ target_compile_definitions(Saempl
 # double->float and int->float precision loss is harmless for GUI/DSP values.
 # Float->int truncation (-Wfloat-conversion) stays enabled.
 add_library(SaemplWarningOverrides INTERFACE)
-target_compile_options(SaemplWarningOverrides INTERFACE -Wno-implicit-float-conversion)
+target_compile_options(SaemplWarningOverrides INTERFACE
+    -Wno-implicit-float-conversion
+    -Wno-unused-parameter
+    -Wno-float-equal
+    -Wno-float-conversion
+    -Wno-shadow
+    -Wno-sign-conversion
+)
 
 target_link_libraries(Saempl
     PRIVATE
@@ -93,6 +100,6 @@ target_link_libraries(Saempl
     PUBLIC
         juce::juce_recommended_config_flags
         juce::juce_recommended_lto_flags
-        # juce::juce_recommended_warning_flags
+        juce::juce_recommended_warning_flags
         SaemplWarningOverrides
     )

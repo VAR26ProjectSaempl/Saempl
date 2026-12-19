@@ -35,7 +35,7 @@ public:
                      SampleItem* inSampleItem,
                      bool forceAnalysis,
                      int& numProcessedItems);
-    ~SampleAnalysisJob();
+    ~SampleAnalysisJob() override;
     
 private:
     std::unique_ptr<SampleAnalyser> mSampleAnalyser = std::make_unique<SampleAnalyser>();
@@ -52,5 +52,5 @@ private:
      */
     ThreadPoolJob::JobStatus runJob() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleAnalysisJob);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleAnalysisJob)
 };

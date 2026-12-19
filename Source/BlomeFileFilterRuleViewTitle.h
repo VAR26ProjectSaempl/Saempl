@@ -31,7 +31,7 @@ public:
      */
     BlomeFileFilterRuleViewTitle(SampleFileFilterRuleTitle& inFilterRule,
                                  SampleLibrary& inSampleLibrary);
-    ~BlomeFileFilterRuleViewTitle();
+    ~BlomeFileFilterRuleViewTitle() override;
     /**
      @returns the rule linked to the view.
      */
@@ -39,7 +39,6 @@ public:
     
 private:
     std::unique_ptr<TextEditor> mCompareValueEditor;
-    BlomeStyling::StylingPtr style;
     
     void paint(Graphics& g) override;
     void setComponents() override;
@@ -49,5 +48,5 @@ private:
     void textEditorFocusLost(TextEditor&) override;
     void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewTitle);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewTitle)
 };

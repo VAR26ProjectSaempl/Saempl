@@ -25,7 +25,7 @@ public:
      @param inRulePropertyName the rule's property name.
      */
     SampleFileFilterRuleTempo(String inRulePropertyName);
-    ~SampleFileFilterRuleTempo();
+    ~SampleFileFilterRuleTempo() override;
     bool matches(SampleItem const& inSampleItem) override;
     /**
      @returns the compare value of the rule.
@@ -42,5 +42,5 @@ public:
 private:
     int mCompareValue = 0;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleTempo);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleTempo)
 };

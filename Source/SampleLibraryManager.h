@@ -35,7 +35,7 @@ public:
                          OwnedArray<SampleItem, CriticalSection>& inDeletedSampleItems,
                          OwnedArray<SampleItem, CriticalSection>& inAddedSampleItems,
                          OwnedArray<SampleItem, CriticalSection>& inAlteredSampleItems);
-    ~SampleLibraryManager();
+    ~SampleLibraryManager() override;
     /**
      Stores all properties of a sample item object in an xml element.
      */
@@ -188,5 +188,5 @@ private:
      */
     void checkValidityOfLibraryFiles();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleLibraryManager);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleLibraryManager)
 };

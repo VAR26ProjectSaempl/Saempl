@@ -28,7 +28,7 @@ public:
      */
     BlomeImageButton(String const& name,
                      bool inHasBackground);
-    ~BlomeImageButton();
+    ~BlomeImageButton() override;
     
 private:
     bool hasBackground;
@@ -36,5 +36,5 @@ private:
     
     void paintButton(Graphics&, bool, bool) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeImageButton);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeImageButton)
 };

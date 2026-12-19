@@ -25,7 +25,7 @@ public:
      @param inRulePropertyName the rule's property name.
      */
     SampleFileFilterRuleComment(String inRulePropertyName);
-    ~SampleFileFilterRuleComment();
+    ~SampleFileFilterRuleComment() override;
     bool matches(SampleItem const& inSampleItem) override;
     /**
      @returns the compare value of the rule.
@@ -42,5 +42,5 @@ public:
 private:
     String mCompareValue = String();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleComment);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleComment)
 };

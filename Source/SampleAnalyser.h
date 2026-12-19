@@ -211,5 +211,5 @@ private:
                            int referenceIndex = 69,
                            float referenceFrequency = 440.0);
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleAnalyser);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleAnalyser)
 };

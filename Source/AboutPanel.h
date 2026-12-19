@@ -19,7 +19,7 @@ public Component
 {
 public:
     AboutPanel();
-    ~AboutPanel();
+    ~AboutPanel() override;
     
 private:
     BlomeStyling::StylingPtr style;
@@ -28,5 +28,5 @@ private:
     void mouseExit(MouseEvent const& event) override;
     void paint(Graphics& g) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AboutPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AboutPanel)
 };

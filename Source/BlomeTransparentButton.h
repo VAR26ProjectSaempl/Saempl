@@ -22,5 +22,5 @@ public:
 private:
     void paintButton(Graphics&, bool, bool) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTransparentButton);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTransparentButton)
 };

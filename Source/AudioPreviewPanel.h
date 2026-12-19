@@ -41,7 +41,7 @@ public:
     AudioPreviewPanel(SaemplAudioProcessor& inProcessor,
                       Slider& inSlider,
                       AudioPlayer& inAudioPlayer);
-    ~AudioPreviewPanel();
+    ~AudioPreviewPanel() override;
     /**
      Sets the URL of the audio source.
      
@@ -153,5 +153,5 @@ private:
      */
     void showSampleInFinder();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AudioPreviewPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AudioPreviewPanel)
 };

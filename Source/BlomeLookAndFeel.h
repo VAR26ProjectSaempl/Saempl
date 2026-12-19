@@ -46,7 +46,7 @@ public LookAndFeel_V4
         setColour(Label::textColourId, style->COLOUR_ACCENT_DARK);
     }
     
-    virtual ~BlomeLookAndFeel()
+    virtual ~BlomeLookAndFeel() override
     {
         
     }
@@ -768,5 +768,5 @@ public LookAndFeel_V4
     SampleLibrary& sampleLibrary;
     BlomeStyling::StylingPtr style;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeLookAndFeel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeLookAndFeel)
 };

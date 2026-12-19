@@ -34,7 +34,7 @@ public:
                              SampleNavigationPanel& inSampleNavigationPanel,
                              SampleItemPanel& inSampleItemPanel,
                              AudioPlayer& inAudioPlayer);
-    ~BlomeTableViewFavourites();
+    ~BlomeTableViewFavourites() override;
     
 private:
     SampleNavigationPanel& sampleNavigationPanel;
@@ -54,5 +54,5 @@ private:
      */
     void showSampleInNavigation();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTableViewFavourites);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTableViewFavourites)
 };

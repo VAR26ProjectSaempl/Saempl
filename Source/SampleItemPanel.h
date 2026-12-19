@@ -30,7 +30,7 @@ public:
      @param inProcessor the audio processor of the current plugin instance.
      */
     SampleItemPanel(SaemplAudioProcessor& inProcessor);
-    ~SampleItemPanel();
+    ~SampleItemPanel() override;
     /**
      Tries to show the audio resource of the given file in the preview panel.
      If this fails the library gets refreshed.
@@ -75,5 +75,5 @@ private:
     void changeListenerCallback (ChangeBroadcaster* source) override;
     void resizePanelComponents() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleItemPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleItemPanel)
 };

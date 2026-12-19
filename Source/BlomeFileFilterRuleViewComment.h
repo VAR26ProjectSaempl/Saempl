@@ -38,7 +38,6 @@ public:
     
 private:
     std::unique_ptr<TextEditor> mCompareValueEditor;
-    BlomeStyling::StylingPtr style;
     
     void paint(Graphics& g) override;
     void setComponents() override;

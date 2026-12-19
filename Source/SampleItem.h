@@ -262,7 +262,10 @@ private:
     int mKey = NO_KEY_INDEX;
     std::vector<float> mSpectralDistribution = std::vector<float>(NUM_SPECTRAL_BANDS);
     std::vector<float> mChromaDistribution = std::vector<float>(NUM_CHROMA);
-    std::vector<float> mFeatureVector = std::vector<float>((NUM_CHROMA - 1) + (NUM_SPECTRAL_BANDS - 1) + NUM_FEATURES);
+    // TODO: added this static_cast because the compiler cannot prove that NUM_FEATURES is not
+    // ever negative. to fix this, PROPERTY_NAMES should be a std::array which has a 
+    // size fixed at compile time -> NUM_FEATURES then can also be constexpr
+    std::vector<float> mFeatureVector = std::vector<float>(static_cast<size_t>((NUM_CHROMA - 1) + (NUM_SPECTRAL_BANDS - 1) + NUM_FEATURES));
     String mComment = String();
     bool mPropertyLock = false;
     std::set<String> mLockedProperties = std::set<String>();

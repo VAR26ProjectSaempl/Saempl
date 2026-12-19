@@ -37,7 +37,6 @@ public:
     
 private:
     std::unique_ptr<ComboBox> mCompareValueComboBox;
-    BlomeStyling::StylingPtr style;
     
     void paint(Graphics& g) override;
     void setComponents() override;

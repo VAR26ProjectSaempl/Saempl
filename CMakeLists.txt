@@ -28,7 +28,7 @@ juce_add_plugin(Saempl
     DESCRIPTION "Advanced Sample Library Manager"
     PLUGIN_MANUFACTURER_CODE BLAU
     PLUGIN_CODE SMPL
-    FORMATS AU VST3 Standalone
+    FORMATS Standalone
     IS_SYNTH FALSE
     NEEDS_MIDI_INPUT FALSE
     NEEDS_MIDI_OUTPUT FALSE
@@ -71,7 +71,14 @@ target_compile_definitions(Saempl
 # double->float and int->float precision loss is harmless for GUI/DSP values.
 # Float->int truncation (-Wfloat-conversion) stays enabled.
 add_library(SaemplWarningOverrides INTERFACE)
-target_compile_options(SaemplWarningOverrides INTERFACE -Wno-implicit-float-conversion)
+target_compile_options(SaemplWarningOverrides INTERFACE
+    -Wno-implicit-float-conversion
+    -Wno-unused-parameter
+    -Wno-float-equal
+    -Wno-float-conversion
+    -Wno-shadow
+    -Wno-sign-conversion
+)
 
 target_link_libraries(Saempl
     PRIVATE

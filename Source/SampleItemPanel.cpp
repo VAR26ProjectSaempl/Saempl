@@ -46,19 +46,10 @@ void SampleItemPanel::setPanelComponents()
     
     // Add play button component
     mStartStopButton = std::make_unique<BlomeImageButton>("Play/Stop", true);
-    mStartStopButton->setImages(false,
-                                true,
-                                true,
-                                ImageCache::getFromMemory(BinaryData::play_pause_FILL0_wght400_GRAD0_opsz24_png,
-                                                          BinaryData::play_pause_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                style->BUTTON_IS_DEFAULT_ALPHA,
-                                style->COLOUR_SYMBOL_BUTTON,
-                                Image(),
-                                style->BUTTON_IS_OVER_ALPHA,
-                                style->COLOUR_SYMBOL_BUTTON,
-                                Image(),
-                                style->BUTTON_IS_DOWN_ALPHA,
-                                style->COLOUR_SYMBOL_BUTTON);
+    mStartStopButton->setImageAndActivation(true,
+                                    ImageCache::getFromMemory(BinaryData::play_pause_FILL0_wght400_GRAD0_opsz24_png,
+                                                              BinaryData::play_pause_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                    style->COLOUR_SYMBOL_BUTTON);
     mStartStopButton->setBounds(style->PANEL_MARGIN,
                                 style->PANEL_MARGIN * 0.75,
                                 style->SAMPLE_CONTROL_WIDTH - style->PANEL_MARGIN / 2.0,
@@ -70,25 +61,10 @@ void SampleItemPanel::setPanelComponents()
     // Add follow transport button
     mFollowTransportButton = std::make_unique<BlomeImageButton>("Follow Transport", true);
     bool initialFollows = currentProcessor.getFollowAudioPlayhead();
-    mFollowTransportButton->setImages(false,
-                                      true,
-                                      true,
-                                      ImageCache::getFromMemory(BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_png,
-                                                                BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                      initialFollows
-                                      ? style->BUTTON_IS_DEFAULT_ALPHA
-                                      : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                      style->COLOUR_SYMBOL_BUTTON,
-                                      Image(),
-                                      initialFollows ?
-                                      style->BUTTON_IS_OVER_ALPHA
-                                      : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                      style->COLOUR_SYMBOL_BUTTON,
-                                      Image(),
-                                      initialFollows ?
-                                      style->BUTTON_IS_DOWN_ALPHA
-                                      : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                      style->COLOUR_SYMBOL_BUTTON);
+    mFollowTransportButton->setImageAndActivation(initialFollows,
+                                          ImageCache::getFromMemory(BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_png,
+                                                                    BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                          style->COLOUR_SYMBOL_BUTTON);
     mFollowTransportButton->setBounds(style->PANEL_MARGIN,
                                       style->SAMPLE_CONTROL_WIDTH + style->PANEL_MARGIN * 0.75,
                                       style->SAMPLE_CONTROL_WIDTH - style->PANEL_MARGIN / 2.0,
@@ -99,25 +75,10 @@ void SampleItemPanel::setPanelComponents()
         bool follows = !mAudioPreviewPanel->getFollowsTransport();
         currentProcessor.setFollowAudioPlayhead(follows);
         mAudioPreviewPanel->setFollowsTransport(follows);
-        mFollowTransportButton->setImages(false,
-                                          true,
-                                          true,
-                                          ImageCache::getFromMemory(BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_png,
-                                                                    BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                          follows
-                                          ? style->BUTTON_IS_DEFAULT_ALPHA
-                                          : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                          style->COLOUR_SYMBOL_BUTTON,
-                                          Image(),
-                                          follows ?
-                                          style->BUTTON_IS_OVER_ALPHA
-                                          : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                          style->COLOUR_SYMBOL_BUTTON,
-                                          Image(),
-                                          follows ?
-                                          style->BUTTON_IS_DOWN_ALPHA
-                                          : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                          style->COLOUR_SYMBOL_BUTTON);
+        mFollowTransportButton->setImageAndActivation(follows,
+                                              ImageCache::getFromMemory(BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_png,
+                                                                        BinaryData::trending_flat_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                              style->COLOUR_SYMBOL_BUTTON);
     };
     addAndMakeVisible(*mFollowTransportButton);
     

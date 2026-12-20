@@ -65,7 +65,7 @@ void SampleFolderPanel::paint(Graphics& g)
                      0,
                      getWidth() - style->PANEL_MARGIN * 3,
                      style->PANEL_TITLE_HEIGHT,
-                     Justification::centred,
+                     Justification::centredLeft,
                      1);
 }
 

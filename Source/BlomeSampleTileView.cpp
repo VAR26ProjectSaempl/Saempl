@@ -38,18 +38,9 @@ BlomeSampleTileView::~BlomeSampleTileView()
 void BlomeSampleTileView::setPlayButton()
 {
     mStartStopButton = std::make_unique<BlomeImageButton>("Play/Stop", false);
-    mStartStopButton->setImages(false,
-                                true,
-                                true,
+    mStartStopButton->setImageAndActivation(true,
                                 ImageCache::getFromMemory(BinaryData::play_pause_FILL0_wght400_GRAD0_opsz24_png,
                                                           BinaryData::play_pause_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                style->BUTTON_IS_DEFAULT_ALPHA,
-                                style->COLOUR_HEADER_BUTTONS,
-                                Image(),
-                                style->BUTTON_IS_OVER_ALPHA,
-                                style->COLOUR_HEADER_BUTTONS,
-                                Image(),
-                                style->BUTTON_IS_DOWN_ALPHA,
                                 style->COLOUR_HEADER_BUTTONS);
     mStartStopButton->setTooltip("Start (K) or stop (L) playback of the selected sample");
     mStartStopButton->setWantsKeyboardFocus(false);

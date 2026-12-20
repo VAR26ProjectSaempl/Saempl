@@ -37,7 +37,7 @@ void HeaderPanel::paint(Graphics& g)
     
     // Draw filter on/off button line
     g.setColour(style->COLOUR_ACCENT_DARK);
-    g.fillRoundedRectangle(263,
+    g.fillRoundedRectangle(302,
                            getHeight() / 2.0 - 1,
                            connectionLineWidth,
                            connectionLineHeight,
@@ -66,19 +66,10 @@ void HeaderPanel::paint(Graphics& g)
 void HeaderPanel::setRefreshLibraryButton(int buttonWidth, int x)
 {
     mRefreshLibraryButton = std::make_unique<BlomeImageButton>("Refresh", false);
-    mRefreshLibraryButton->setImages(false,
-                                     true,
-                                     true,
-                                     ImageCache::getFromMemory(BinaryData::sync_FILL0_wght400_GRAD0_opsz24_png,
-                                                               BinaryData::sync_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                     style->BUTTON_IS_DEFAULT_ALPHA,
-                                     style->COLOUR_HEADER_BUTTONS,
-                                     Image(),
-                                     style->BUTTON_IS_OVER_ALPHA,
-                                     style->COLOUR_HEADER_BUTTONS,
-                                     Image(),
-                                     style->BUTTON_IS_DOWN_ALPHA,
-                                     style->COLOUR_HEADER_BUTTONS);
+    mRefreshLibraryButton->setImageAndActivation(true,
+                                         ImageCache::getFromMemory(BinaryData::sync_FILL0_wght400_GRAD0_opsz24_png,
+                                                                   BinaryData::sync_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                         style->COLOUR_HEADER_BUTTONS);
     mRefreshLibraryButton->setBounds(x,
                                      style->PANEL_MARGIN,
                                      buttonWidth,
@@ -91,19 +82,10 @@ void HeaderPanel::setRefreshLibraryButton(int buttonWidth, int x)
 void HeaderPanel::setChooseLibraryDirectoryButton(int buttonWidth, int x)
 {
     mChooseLibraryDirectoryButton = std::make_unique<BlomeImageButton>("Choose Dir.", false);
-    mChooseLibraryDirectoryButton->setImages(false,
-                                             true,
-                                             true,
-                                             ImageCache::getFromMemory(BinaryData::folder_open_FILL0_wght400_GRAD0_opsz24_png,
-                                                                       BinaryData::folder_open_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                             style->BUTTON_IS_DEFAULT_ALPHA,
-                                             style->COLOUR_HEADER_BUTTONS,
-                                             Image(),
-                                             style->BUTTON_IS_OVER_ALPHA,
-                                             style->COLOUR_HEADER_BUTTONS,
-                                             Image(),
-                                             style->BUTTON_IS_DOWN_ALPHA,
-                                             style->COLOUR_HEADER_BUTTONS);
+    mChooseLibraryDirectoryButton->setImageAndActivation(true,
+                                                 ImageCache::getFromMemory(BinaryData::folder_open_FILL0_wght400_GRAD0_opsz24_png,
+                                                                           BinaryData::folder_open_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                 style->COLOUR_HEADER_BUTTONS);
     mChooseLibraryDirectoryButton->setBounds(x,
                                              style->PANEL_MARGIN,
                                              buttonWidth,
@@ -116,25 +98,10 @@ void HeaderPanel::setChooseLibraryDirectoryButton(int buttonWidth, int x)
 void HeaderPanel::setToggleSampleFolderPanelButton(int buttonWidth, int x)
 {
     mToggleSampleFolderPanelButton = std::make_unique<BlomeImageButton>("Toggle SampleFolderPanel", false);
-    mToggleSampleFolderPanelButton->setImages(false,
-                                              true,
-                                              true,
-                                              ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
-                                                                        BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                              currentProcessor.getActiveNavigationPanel() == PANELS_LIBRARY_PANEL
-                                              ? style->BUTTON_IS_DEFAULT_ALPHA
-                                              : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                              style->COLOUR_HEADER_BUTTONS,
-                                              Image(),
-                                              currentProcessor.getActiveNavigationPanel() == PANELS_LIBRARY_PANEL
-                                              ? style->BUTTON_IS_OVER_ALPHA
-                                              : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                              style->COLOUR_HEADER_BUTTONS,
-                                              Image(),
-                                              currentProcessor.getActiveNavigationPanel() == PANELS_LIBRARY_PANEL
-                                              ? style->BUTTON_IS_DOWN_ALPHA
-                                              : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                              style->COLOUR_HEADER_BUTTONS);
+    mToggleSampleFolderPanelButton->setImageAndActivation(currentProcessor.getActiveNavigationPanel() == PANELS_LIBRARY_PANEL,
+                                                  ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
+                                                                            BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                  style->COLOUR_HEADER_BUTTONS);
     mToggleSampleFolderPanelButton->setBounds(x,
                                               style->PANEL_MARGIN,
                                               buttonWidth,
@@ -145,45 +112,22 @@ void HeaderPanel::setToggleSampleFolderPanelButton(int buttonWidth, int x)
         if (currentProcessor.getActiveNavigationPanel() != PANELS_LIBRARY_PANEL)
         {
             centrePanel.setActiveNavigationPanel(PANELS_LIBRARY_PANEL);
-            mToggleSampleFolderPanelButton->setImages(false,
-                                                      true,
-                                                      true,
-                                                      ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
-                                                                                BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                      style->BUTTON_IS_DEFAULT_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS,
-                                                      Image(),
-                                                      style->BUTTON_IS_OVER_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS,
-                                                      Image(),
-                                                      style->BUTTON_IS_DOWN_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS);
-            mToggleSampleTablePanelButton->setImages(false,
-                                                     true,
-                                                     true,
-                                                     ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
-                                                                               BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                     style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS,
-                                                     Image(),
-                                                     style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS,
-                                                     Image(),
-                                                     style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS);
-            mToggleSampleGridPanelButton->setImages(false,
-                                                    true,
-                                                    true,
-                                                    ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
-                                                                              BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                    style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS,
-                                                    Image(),
-                                                    style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS,
-                                                    Image(),
-                                                    style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleFolderPanelButton->setImageAndActivation(true,
+                                                          ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                    BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                          style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleTablePanelButton->setImageAndActivation(false,
+                                                         ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                   BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                         style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleGridPanelButton->setImageAndActivation(false,
+                                                        ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                  BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                        style->COLOUR_HEADER_BUTTONS);
+            mToggleSamplePlanePanelButton->setImageAndActivation(false,
+                                                                 ImageCache::getFromMemory(BinaryData::twod_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                           BinaryData::twod_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                 style->COLOUR_HEADER_BUTTONS);
         }
     };
     addAndMakeVisible(*mToggleSampleFolderPanelButton);
@@ -192,25 +136,10 @@ void HeaderPanel::setToggleSampleFolderPanelButton(int buttonWidth, int x)
 void HeaderPanel::setToggleSampleTablePanelButton(int buttonWidth, int x)
 {
     mToggleSampleTablePanelButton = std::make_unique<BlomeImageButton>("Toggle SampleTablePanel", false);
-    mToggleSampleTablePanelButton->setImages(false,
-                                             true,
-                                             true,
-                                             ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
-                                                                       BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                             currentProcessor.getActiveNavigationPanel() == PANELS_TABLE_PANEL
-                                             ? style->BUTTON_IS_DEFAULT_ALPHA
-                                             : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                             style->COLOUR_HEADER_BUTTONS,
-                                             Image(),
-                                             currentProcessor.getActiveNavigationPanel() == PANELS_TABLE_PANEL
-                                             ? style->BUTTON_IS_OVER_ALPHA
-                                             : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                             style->COLOUR_HEADER_BUTTONS,
-                                             Image(),
-                                             currentProcessor.getActiveNavigationPanel() == PANELS_TABLE_PANEL
-                                             ? style->BUTTON_IS_DOWN_ALPHA
-                                             : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                             style->COLOUR_HEADER_BUTTONS);
+    mToggleSampleTablePanelButton->setImageAndActivation(currentProcessor.getActiveNavigationPanel() == PANELS_TABLE_PANEL,
+                                                 ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
+                                                                           BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                 style->COLOUR_HEADER_BUTTONS);
     mToggleSampleTablePanelButton->setBounds(x,
                                              style->PANEL_MARGIN,
                                              buttonWidth,
@@ -221,45 +150,22 @@ void HeaderPanel::setToggleSampleTablePanelButton(int buttonWidth, int x)
         if (currentProcessor.getActiveNavigationPanel() != PANELS_TABLE_PANEL)
         {
             centrePanel.setActiveNavigationPanel(PANELS_TABLE_PANEL);
-            mToggleSampleFolderPanelButton->setImages(false,
-                                                      true,
-                                                      true,
-                                                      ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
-                                                                                BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                      style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS,
-                                                      Image(),
-                                                      style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS,
-                                                      Image(),
-                                                      style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS);
-            mToggleSampleTablePanelButton->setImages(false,
-                                                     true,
-                                                     true,
-                                                     ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
-                                                                               BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                     style->BUTTON_IS_DEFAULT_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS,
-                                                     Image(),
-                                                     style->BUTTON_IS_OVER_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS,
-                                                     Image(),
-                                                     style->BUTTON_IS_DOWN_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS);
-            mToggleSampleGridPanelButton->setImages(false,
-                                                    true,
-                                                    true,
-                                                    ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
-                                                                              BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                    style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS,
-                                                    Image(),
-                                                    style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS,
-                                                    Image(),
-                                                    style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleFolderPanelButton->setImageAndActivation(false,
+                                                          ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                    BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                          style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleTablePanelButton->setImageAndActivation(true,
+                                                         ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                   BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                         style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleGridPanelButton->setImageAndActivation(false,
+                                                        ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                  BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                        style->COLOUR_HEADER_BUTTONS);
+            mToggleSamplePlanePanelButton->setImageAndActivation(false,
+                                                                 ImageCache::getFromMemory(BinaryData::twod_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                           BinaryData::twod_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                 style->COLOUR_HEADER_BUTTONS);
         }
     };
     addAndMakeVisible(*mToggleSampleTablePanelButton);
@@ -267,26 +173,11 @@ void HeaderPanel::setToggleSampleTablePanelButton(int buttonWidth, int x)
 
 void HeaderPanel::setToggleSampleGridPanelButton(int buttonWidth, int x)
 {
-    mToggleSampleGridPanelButton = std::make_unique<BlomeImageButton>("Toggle SampleTablePanel", false);
-    mToggleSampleGridPanelButton->setImages(false,
-                                            true,
-                                            true,
-                                            ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
-                                                                      BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                            currentProcessor.getActiveNavigationPanel() == PANELS_GRID_PANEL
-                                            ? style->BUTTON_IS_DEFAULT_ALPHA
-                                            : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                            style->COLOUR_HEADER_BUTTONS,
-                                            Image(),
-                                            currentProcessor.getActiveNavigationPanel() == PANELS_GRID_PANEL
-                                            ? style->BUTTON_IS_OVER_ALPHA
-                                            : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                            style->COLOUR_HEADER_BUTTONS,
-                                            Image(),
-                                            currentProcessor.getActiveNavigationPanel() == PANELS_GRID_PANEL
-                                            ? style->BUTTON_IS_DOWN_ALPHA
-                                            : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                            style->COLOUR_HEADER_BUTTONS);
+    mToggleSampleGridPanelButton = std::make_unique<BlomeImageButton>("Toggle SampleGridPanel", false);
+    mToggleSampleGridPanelButton->setImageAndActivation(currentProcessor.getActiveNavigationPanel() == PANELS_GRID_PANEL,
+                                                ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
+                                                                          BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                style->COLOUR_HEADER_BUTTONS);
     mToggleSampleGridPanelButton->setBounds(x,
                                             style->PANEL_MARGIN,
                                             buttonWidth,
@@ -297,70 +188,76 @@ void HeaderPanel::setToggleSampleGridPanelButton(int buttonWidth, int x)
         if (currentProcessor.getActiveNavigationPanel() != PANELS_GRID_PANEL)
         {
             centrePanel.setActiveNavigationPanel(PANELS_GRID_PANEL);
-            mToggleSampleFolderPanelButton->setImages(false,
-                                                      true,
-                                                      true,
-                                                      ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
-                                                                                BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                      style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS,
-                                                      Image(),
-                                                      style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS,
-                                                      Image(),
-                                                      style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                                      style->COLOUR_HEADER_BUTTONS);
-            mToggleSampleTablePanelButton->setImages(false,
-                                                     true,
-                                                     true,
-                                                     ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
-                                                                               BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                     style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS,
-                                                     Image(),
-                                                     style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS,
-                                                     Image(),
-                                                     style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                                     style->COLOUR_HEADER_BUTTONS);
-            mToggleSampleGridPanelButton->setImages(false,
-                                                    true,
-                                                    true,
-                                                    ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
-                                                                              BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                                    style->BUTTON_IS_DEFAULT_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS,
-                                                    Image(),
-                                                    style->BUTTON_IS_OVER_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS,
-                                                    Image(),
-                                                    style->BUTTON_IS_DOWN_ALPHA,
-                                                    style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleFolderPanelButton->setImageAndActivation(false,
+                                                                  ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                            BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                  style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleTablePanelButton->setImageAndActivation(false,
+                                                                 ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                           BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                 style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleGridPanelButton->setImageAndActivation(true,
+                                                                ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                          BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                style->COLOUR_HEADER_BUTTONS);
+            mToggleSamplePlanePanelButton->setImageAndActivation(false,
+                                                                 ImageCache::getFromMemory(BinaryData::twod_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                           BinaryData::twod_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                 style->COLOUR_HEADER_BUTTONS);
         }
     };
     addAndMakeVisible(*mToggleSampleGridPanelButton);
+}
+
+void HeaderPanel::setToggleSamplePlanePanelButton(int buttonWidth, int x)
+{
+    mToggleSamplePlanePanelButton = std::make_unique<BlomeImageButton>("Toggle SamplePlanePanel", false);
+    mToggleSamplePlanePanelButton->setImageAndActivation(currentProcessor.getActiveNavigationPanel() == PANELS_PLANE_PANEL,
+                                                         ImageCache::getFromMemory(BinaryData::twod_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                   BinaryData::twod_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                         style->COLOUR_HEADER_BUTTONS);
+    mToggleSamplePlanePanelButton->setBounds(x,
+                                            style->PANEL_MARGIN,
+                                            buttonWidth,
+                                            buttonWidth);
+    mToggleSamplePlanePanelButton->setTooltip("Panel View - Show a 2D panel with all clustered samples to navigate fluidly (4)");
+    mToggleSamplePlanePanelButton->onClick = [this]
+    {
+        if (currentProcessor.getActiveNavigationPanel() != PANELS_PLANE_PANEL)
+        {
+            centrePanel.setActiveNavigationPanel(PANELS_PLANE_PANEL);
+            mToggleSampleFolderPanelButton->setImageAndActivation(false,
+                                                          ImageCache::getFromMemory(BinaryData::segment_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                    BinaryData::segment_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                          style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleTablePanelButton->setImageAndActivation(false,
+                                                         ImageCache::getFromMemory(BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                   BinaryData::table_rows_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                         style->COLOUR_HEADER_BUTTONS);
+            mToggleSampleGridPanelButton->setImageAndActivation(false,
+                                                        ImageCache::getFromMemory(BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                  BinaryData::grid_view_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                        style->COLOUR_HEADER_BUTTONS);
+            mToggleSamplePlanePanelButton->setImageAndActivation(true,
+                                                                 ImageCache::getFromMemory(BinaryData::twod_FILL0_wght400_GRAD0_opsz24_png,
+                                                                                           BinaryData::twod_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                                                 style->COLOUR_HEADER_BUTTONS);
+        }
+    };
+    addAndMakeVisible(*mToggleSamplePlanePanelButton);
 }
 
 void HeaderPanel::setChangeFilterButton(int buttonWidth, int x)
 {
     bool initialFilterIsActive = currentProcessor.getFilterIsActivated();
     mChangeFilterButton = std::make_unique<BlomeImageButton>("Filter", false);
-    mChangeFilterButton->setImages(false,
-                                   true,
-                                   true,
-                                   initialFilterIsActive
-                                   ? ImageCache::getFromMemory(BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_png,
-                                                               BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_pngSize)
-                                   : ImageCache::getFromMemory(BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_png,
-                                                               BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                   style->BUTTON_IS_DEFAULT_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS,
-                                   Image(),
-                                   style->BUTTON_IS_OVER_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS,
-                                   Image(),
-                                   style->BUTTON_IS_DOWN_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS);
+    mChangeFilterButton->setImageAndActivation(true,
+                                       initialFilterIsActive
+                                       ? ImageCache::getFromMemory(BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_png,
+                                                                   BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_pngSize)
+                                       : ImageCache::getFromMemory(BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_png,
+                                                                   BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                       style->COLOUR_HEADER_BUTTONS);
     mChangeFilterButton->setBounds(x,
                                    style->PANEL_MARGIN,
                                    buttonWidth,
@@ -378,23 +275,10 @@ void HeaderPanel::setToggleFilterButton(int buttonWidth, int x)
 {
     bool initialFilterIsActive = currentProcessor.getFilterIsActivated();
     mToggleFilterButton = std::make_unique<BlomeImageButton>("ToggleFilterButton", false);
-    mToggleFilterButton->setImages(false,
-                                   true,
-                                   true,
-                                   ImageCache::getFromMemory(BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_png,
-                                                             BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                   initialFilterIsActive
-                                   ? style->BUTTON_IS_DEFAULT_ALPHA
-                                   : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS,
-                                   Image(),
-                                   initialFilterIsActive
-                                   ? style->BUTTON_IS_OVER_ALPHA
-                                   : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS,
-                                   Image(),
-                                   initialFilterIsActive ? style->BUTTON_IS_DOWN_ALPHA : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS);
+    mToggleFilterButton->setImageAndActivation(initialFilterIsActive,
+                                       ImageCache::getFromMemory(BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_png,
+                                                                 BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                       style->COLOUR_HEADER_BUTTONS);
     mToggleFilterButton->setBounds(x,
                                    style->PANEL_MARGIN,
                                    buttonWidth,
@@ -412,39 +296,17 @@ void HeaderPanel::setToggleFilterButton(int buttonWidth, int x)
             sampleLibrary.refreshLibrary();
         }
         
-        mChangeFilterButton->setImages(false,
-                                       true,
-                                       true,
-                                       filterIsActive
-                                       ? ImageCache::getFromMemory(BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_png,
-                                                                   BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_pngSize)
-                                       : ImageCache::getFromMemory(BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_png,
-                                                                   BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                       style->BUTTON_IS_DEFAULT_ALPHA,
-                                       style->COLOUR_HEADER_BUTTONS,
-                                       Image(),
-                                       style->BUTTON_IS_OVER_ALPHA,
-                                       style->COLOUR_HEADER_BUTTONS,
-                                       Image(),
-                                       style->BUTTON_IS_DOWN_ALPHA,
-                                       style->COLOUR_HEADER_BUTTONS);
-        mToggleFilterButton->setImages(false,
-                                       true,
-                                       true,
-                                       ImageCache::getFromMemory(BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_png,
-                                                                 BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                       filterIsActive
-                                       ? style->BUTTON_IS_DEFAULT_ALPHA
-                                       : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                       style->COLOUR_HEADER_BUTTONS,
-                                       Image(),
-                                       filterIsActive
-                                       ? style->BUTTON_IS_OVER_ALPHA
-                                       : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                       style->COLOUR_HEADER_BUTTONS,
-                                       Image(),
-                                       filterIsActive ? style->BUTTON_IS_DOWN_ALPHA : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                       style->COLOUR_HEADER_BUTTONS);
+        mChangeFilterButton->setImageAndActivation(true,
+                                           filterIsActive
+                                           ? ImageCache::getFromMemory(BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_png,
+                                                                       BinaryData::filter_alt_FILL0_wght400_GRAD0_opsz24_pngSize)
+                                           : ImageCache::getFromMemory(BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_png,
+                                                                       BinaryData::filter_alt_off_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                           style->COLOUR_HEADER_BUTTONS);
+        mToggleFilterButton->setImageAndActivation(filterIsActive,
+                                           ImageCache::getFromMemory(BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_png,
+                                                                     BinaryData::power_settings_new_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                           style->COLOUR_HEADER_BUTTONS);
     };
     addAndMakeVisible(*mToggleFilterButton);
     
@@ -454,19 +316,10 @@ void HeaderPanel::setToggleFilterButton(int buttonWidth, int x)
 void HeaderPanel::setRandomSampleButton(int buttonWidth, int x)
 {
     mRandomSampleButton = std::make_unique<BlomeImageButton>("RandomSampleButton", false);
-    mRandomSampleButton->setImages(false,
-                                   true,
-                                   true,
-                                   ImageCache::getFromMemory(BinaryData::ifl_FILL0_wght400_GRAD0_opsz24_png,
-                                                             BinaryData::ifl_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                   style->BUTTON_IS_DEFAULT_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS,
-                                   Image(),
-                                   style->BUTTON_IS_OVER_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS,
-                                   Image(),
-                                   style->BUTTON_IS_DOWN_ALPHA,
-                                   style->COLOUR_HEADER_BUTTONS);
+    mRandomSampleButton->setImageAndActivation(true,
+                                       ImageCache::getFromMemory(BinaryData::ifl_FILL0_wght400_GRAD0_opsz24_png,
+                                                                 BinaryData::ifl_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                       style->COLOUR_HEADER_BUTTONS);
     mRandomSampleButton->setBounds(x,
                                    style->PANEL_MARGIN,
                                    buttonWidth,
@@ -487,50 +340,20 @@ void HeaderPanel::setRandomSampleButton(int buttonWidth, int x)
 void HeaderPanel::setNormaliseVolumeButton(int buttonWidth)
 {
     mNormaliseVolumeButton = std::make_unique<BlomeImageButton>("NormaliseVolumeButton", false);
-    mNormaliseVolumeButton->setImages(false,
-                                      true,
-                                      true,
-                                      ImageCache::getFromMemory(BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_png,
-                                                                BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                      currentProcessor.getVolumeIsNormalised()
-                                      ? style->BUTTON_IS_DEFAULT_ALPHA
-                                      : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                      style->COLOUR_HEADER_BUTTONS,
-                                      Image(),
-                                      currentProcessor.getVolumeIsNormalised()
-                                      ? style->BUTTON_IS_OVER_ALPHA
-                                      : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                      style->COLOUR_HEADER_BUTTONS,
-                                      Image(),
-                                      currentProcessor.getVolumeIsNormalised()
-                                      ? style->BUTTON_IS_DOWN_ALPHA
-                                      : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                      style->COLOUR_HEADER_BUTTONS);
+    mNormaliseVolumeButton->setImageAndActivation(currentProcessor.getVolumeIsNormalised(),
+                                          ImageCache::getFromMemory(BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_png,
+                                                                    BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                          style->COLOUR_HEADER_BUTTONS);
     mNormaliseVolumeButton->setSize(buttonWidth, buttonWidth);
     mNormaliseVolumeButton->setTooltip("Normalises the volume of the audio playback (N)");
     mNormaliseVolumeButton->onClick = [this]
     {
         centrePanel.toggleVolumeIsNormalised();
         
-        mNormaliseVolumeButton->setImages(false,
-                                          true,
-                                          true,
-                                          ImageCache::getFromMemory(BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_png,
-                                                                    BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                          currentProcessor.getVolumeIsNormalised()
-                                          ? style->BUTTON_IS_DEFAULT_ALPHA
-                                          : style->BUTTON_IS_DEFAULT_DEACTIVATED_ALPHA,
-                                          style->COLOUR_HEADER_BUTTONS,
-                                          Image(),
-                                          currentProcessor.getVolumeIsNormalised()
-                                          ? style->BUTTON_IS_OVER_ALPHA
-                                          : style->BUTTON_IS_OVER_DEACTIVATED_ALPHA,
-                                          style->COLOUR_HEADER_BUTTONS,
-                                          Image(),
-                                          currentProcessor.getVolumeIsNormalised()
-                                          ? style->BUTTON_IS_DOWN_ALPHA
-                                          : style->BUTTON_IS_DOWN_DEACTIVATED_ALPHA,
-                                          style->COLOUR_HEADER_BUTTONS);
+        mNormaliseVolumeButton->setImageAndActivation(currentProcessor.getVolumeIsNormalised(),
+                                              ImageCache::getFromMemory(BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_png,
+                                                                        BinaryData::expand_24dp_000000_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                              style->COLOUR_HEADER_BUTTONS);
     };
     addAndMakeVisible(*mNormaliseVolumeButton);
 }
@@ -538,19 +361,10 @@ void HeaderPanel::setNormaliseVolumeButton(int buttonWidth)
 void HeaderPanel::setChooseOutputDeviceButton(int buttonWidth)
 {
     mChooseOutputDeviceButton = std::make_unique<BlomeImageButton>("ChooseOutputDeviceButton", false);
-    mChooseOutputDeviceButton->setImages(false,
-                                         true,
-                                         true,
-                                         ImageCache::getFromMemory(BinaryData::volume_up_FILL0_wght400_GRAD0_opsz24_png,
-                                                                   BinaryData::volume_up_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                         style->BUTTON_IS_DEFAULT_ALPHA,
-                                         style->COLOUR_HEADER_BUTTONS,
-                                         Image(),
-                                         style->BUTTON_IS_OVER_ALPHA,
-                                         style->COLOUR_HEADER_BUTTONS,
-                                         Image(),
-                                         style->BUTTON_IS_DOWN_ALPHA,
-                                         style->COLOUR_HEADER_BUTTONS);
+    mChooseOutputDeviceButton->setImageAndActivation(true,
+                                             ImageCache::getFromMemory(BinaryData::volume_up_FILL0_wght400_GRAD0_opsz24_png,
+                                                                       BinaryData::volume_up_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                             style->COLOUR_HEADER_BUTTONS);
     mChooseOutputDeviceButton->setSize(buttonWidth, buttonWidth);
     mChooseOutputDeviceButton->setTooltip("Choose the output device for audio playback");
     mChooseOutputDeviceButton->onClick = [this]
@@ -611,7 +425,7 @@ void HeaderPanel::setPanelComponents()
     setRefreshLibraryButton(buttonWidth, x);
     x += buttonWidth + style->PANEL_MARGIN * 1.5 + groupDistance;
     
-    // Add toggle for library panel
+    // Add toggle for sample folder panel
     setToggleSampleFolderPanelButton(buttonWidth, x);
     x += buttonWidth + style->PANEL_MARGIN * 0.5;
     
@@ -619,8 +433,12 @@ void HeaderPanel::setPanelComponents()
     setToggleSampleTablePanelButton(buttonWidth, x);
     x += buttonWidth + style->PANEL_MARGIN * 0.5;
     
-    // Add toggle for sample table panel
+    // Add toggle for sample grid panel
     setToggleSampleGridPanelButton(buttonWidth, x);
+    x += buttonWidth + style->PANEL_MARGIN * 0.5;
+    
+    // Add toggle for sample plane panel
+    setToggleSamplePlanePanelButton(buttonWidth, x);
     x += buttonWidth + style->PANEL_MARGIN * 1.5 + groupDistance;
     
     // Add button for editing the file filter rules
@@ -690,6 +508,11 @@ bool HeaderPanel::keyPressed(KeyPress const& key)
     else if (keyCode == 51) // 3
     {
         mToggleSampleGridPanelButton->triggerClick();
+        return true;
+    }
+    else if (keyCode == 52) // 4
+    {
+        mToggleSamplePlanePanelButton->triggerClick();
         return true;
     }
     else if (keyCode == 68) // D

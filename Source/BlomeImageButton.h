@@ -29,6 +29,7 @@ public:
     BlomeImageButton(String const& name,
                      bool inHasBackground);
     ~BlomeImageButton() override;
+    void setImageAndActivation(bool isActive, Image image, Colour colour);
     
 private:
     bool hasBackground;

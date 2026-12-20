@@ -64,19 +64,9 @@ void BlomeFileFilterRuleViewBase::setComponents()
     
     // Add button for deleting filter rule
     mDeleteRuleButton = std::make_unique<BlomeImageButton>("Delete", true);
-    mDeleteRuleButton->setImages(false,
-                                 true,
-                                 true,
-                                 ImageCache::getFromMemory(BinaryData::delete_FILL0_wght400_GRAD0_opsz24_png,
-                                                           BinaryData::delete_FILL0_wght400_GRAD0_opsz24_pngSize),
-                                 style->BUTTON_IS_DEFAULT_ALPHA,
-                                 style->COLOUR_SYMBOL_BUTTON,
-                                 Image(),
-                                 style->BUTTON_IS_OVER_ALPHA,
-                                 style->COLOUR_SYMBOL_BUTTON,
-                                 Image(),
-                                 style->BUTTON_IS_DOWN_ALPHA,
-                                 style->COLOUR_SYMBOL_BUTTON);
+    mDeleteRuleButton->setImageAndActivation(true,
+                                     ImageCache::getFromMemory(BinaryData::delete_FILL0_wght400_GRAD0_opsz24_png, BinaryData::delete_FILL0_wght400_GRAD0_opsz24_pngSize),
+                                     style->COLOUR_SYMBOL_BUTTON);
     mDeleteRuleButton->setTooltip("Delete this filter rule");
     mDeleteRuleButton->onClick = []
     {

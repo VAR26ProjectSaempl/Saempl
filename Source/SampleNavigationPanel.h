@@ -13,6 +13,7 @@
 #include "SampleFolderPanel.h"
 #include "SampleTablePanel.h"
 #include "SampleGridPanel.h"
+#include "SamplePlanePanel.h"
 #include "SampleItemPanel.h"
 
 /**
@@ -60,6 +61,7 @@ private:
     std::unique_ptr<SampleFolderPanel> mSampleFolderPanel;
     std::unique_ptr<SampleTablePanel> mSampleTablePanel;
     std::unique_ptr<SampleGridPanel> mSampleGridPanel;
+    std::unique_ptr<SamplePlanePanel> mSamplePlanePanel;
     
     void paint(Graphics& g) override;
     void setPanelComponents() override;

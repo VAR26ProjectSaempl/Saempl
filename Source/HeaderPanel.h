@@ -47,6 +47,7 @@ private:
     std::unique_ptr<BlomeImageButton> mToggleSampleFolderPanelButton;
     std::unique_ptr<BlomeImageButton> mToggleSampleTablePanelButton;
     std::unique_ptr<BlomeImageButton> mToggleSampleGridPanelButton;
+    std::unique_ptr<BlomeImageButton> mToggleSamplePlanePanelButton;
     std::unique_ptr<BlomeImageButton> mChangeFilterButton;
     std::unique_ptr<BlomeImageButton> mToggleFilterButton;
     std::unique_ptr<BlomeImageButton> mRandomSampleButton;
@@ -68,6 +69,7 @@ private:
     void setToggleSampleFolderPanelButton(int buttonWidth, int x);
     void setToggleSampleTablePanelButton(int buttonWidth, int x);
     void setToggleSampleGridPanelButton(int buttonWidth, int x);
+    void setToggleSamplePlanePanelButton(int buttonWidth, int x);
     void setChangeFilterButton(int buttonWidth, int x);
     void setToggleFilterButton(int buttonWidth, int x);
     void setRandomSampleButton(int buttonWidth, int x);

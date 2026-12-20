@@ -34,7 +34,7 @@ void SampleNavigationPanel::paint(Graphics& g)
 
 void SampleNavigationPanel::setPanelComponents()
 {
-    // Add library panel
+    // Add sample folder panel
     mSampleFolderPanel = std::make_unique<SampleFolderPanel>(currentProcessor, sampleItemPanel, audioPlayer);
     addChildComponent(*mSampleFolderPanel);
     
@@ -42,9 +42,13 @@ void SampleNavigationPanel::setPanelComponents()
     mSampleTablePanel = std::make_unique<SampleTablePanel>(currentProcessor, sampleItemPanel, audioPlayer);
     addChildComponent(*mSampleTablePanel);
     
-    // Add sample table panel
+    // Add sample grid panel
     mSampleGridPanel = std::make_unique<SampleGridPanel>(currentProcessor, sampleItemPanel, audioPlayer);
     addChildComponent(*mSampleGridPanel);
+    
+    // Add sample plane panel
+    mSamplePlanePanel = std::make_unique<SamplePlanePanel>(currentProcessor, sampleItemPanel, audioPlayer);
+    addChildComponent(*mSamplePlanePanel);
     
     // Set active panel
     setActiveNavigationPanel(currentProcessor.getActiveNavigationPanel());
@@ -67,6 +71,11 @@ void SampleNavigationPanel::resizePanelComponents()
     {
         mSampleGridPanel->setBounds(0, 0, getWidth(), getHeight());
     }
+    
+    if (mSamplePlanePanel != nullptr)
+    {
+        mSamplePlanePanel->setBounds(0, 0, getWidth(), getHeight());
+    }
 }
 
 void SampleNavigationPanel::setActiveNavigationPanel(NavigationPanelType& inPanelType)
@@ -80,6 +89,7 @@ void SampleNavigationPanel::setActiveNavigationPanel(NavigationPanelType& inPane
             mSampleFolderPanel->setVisible(true);
             mSampleTablePanel->setVisible(false);
             mSampleGridPanel->setVisible(false);
+            mSamplePlanePanel->setVisible(false);
             break;
         }
         case PANELS_TABLE_PANEL:
@@ -87,6 +97,7 @@ void SampleNavigationPanel::setActiveNavigationPanel(NavigationPanelType& inPane
             mSampleFolderPanel->setVisible(false);
             mSampleTablePanel->setVisible(true);
             mSampleGridPanel->setVisible(false);
+            mSamplePlanePanel->setVisible(false);
             break;
         }
         case PANELS_GRID_PANEL:
@@ -94,6 +105,15 @@ void SampleNavigationPanel::setActiveNavigationPanel(NavigationPanelType& inPane
             mSampleFolderPanel->setVisible(false);
             mSampleTablePanel->setVisible(false);
             mSampleGridPanel->setVisible(true);
+            mSamplePlanePanel->setVisible(false);
+            break;
+        }
+        case PANELS_PLANE_PANEL:
+        {
+            mSampleFolderPanel->setVisible(false);
+            mSampleTablePanel->setVisible(false);
+            mSampleGridPanel->setVisible(false);
+            mSamplePlanePanel->setVisible(true);
             break;
         }
         default:
@@ -123,6 +143,11 @@ void SampleNavigationPanel::selectRandomSample()
             mSampleGridPanel->selectRandomSample();
             break;
         }
+        case PANELS_PLANE_PANEL:
+        {
+            // Do nothing
+            break;
+        }
         default:
         {
             jassertfalse;
@@ -137,7 +162,8 @@ bool SampleNavigationPanel::keyPressed(KeyPress const& key)
     
     if (mSampleFolderPanel->keyPressed(key)
         || mSampleTablePanel->keyPressed(key)
-        || mSampleGridPanel->keyPressed(key))
+        || mSampleGridPanel->keyPressed(key)
+        || mSamplePlanePanel->keyPressed(key))
     {
         pressWasHandled = true;
     }

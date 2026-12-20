@@ -32,7 +32,7 @@ public:
      */
     BlomeFileTreeView(SampleLibrary& inSampleLibrary,
                       AudioPlayer& inAudioPlayer);
-    ~BlomeFileTreeView();
+    ~BlomeFileTreeView() override;
     /**
      Starts playback of the first of all selected samples.
      */
@@ -47,5 +47,5 @@ private:
     void changeListenerCallback(ChangeBroadcaster* source) override;
     void mouseDrag(MouseEvent const& mouseEvent) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileTreeView);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileTreeView)
 };

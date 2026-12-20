@@ -22,7 +22,7 @@ public:
      @param inProcessor the processor object of the current plugin instance.
      */
     SampleGridOptionsPanel(SaemplAudioProcessor& inProcessor);
-    ~SampleGridOptionsPanel();
+    ~SampleGridOptionsPanel() override;
     
 private:
     std::unique_ptr<Slider> mLengthSlider;
@@ -57,5 +57,5 @@ private:
     void paint(Graphics& g) override;
     void setPanelComponents() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleGridOptionsPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleGridOptionsPanel)
 };

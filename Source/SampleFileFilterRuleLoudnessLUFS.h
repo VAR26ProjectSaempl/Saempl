@@ -25,7 +25,7 @@ public:
      @param inRulePropertyName the rule's property name.
      */
     SampleFileFilterRuleLoudnessLUFS(String inRulePropertyName);
-    ~SampleFileFilterRuleLoudnessLUFS();
+    ~SampleFileFilterRuleLoudnessLUFS() override;
     bool matches(SampleItem const& inSampleItem) override;
     /**
      @returns the compare value of the rule.
@@ -42,5 +42,5 @@ public:
 private:
     double mCompareValue = MINIMUM_LOUDNESS;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleLoudnessLUFS);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleLoudnessLUFS)
 };

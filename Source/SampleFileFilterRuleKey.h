@@ -25,7 +25,7 @@ public:
      @param inRulePropertyName the rule's property name.
      */
     SampleFileFilterRuleKey(String inRulePropertyName);
-    ~SampleFileFilterRuleKey();
+    ~SampleFileFilterRuleKey() override;
     bool matches(SampleItem const& inSampleItem) override;
     /**
      @returns the compare value of the rule.
@@ -42,5 +42,5 @@ public:
 private:
     String mCompareValue = KEY_INDEX_TO_KEY_NAME[NO_KEY_INDEX];
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleKey);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilterRuleKey)
 };

@@ -28,7 +28,7 @@ public:
      @param inProcessor the audio processor of the plugin instance.
      */
     MainPanel(SaemplAudioProcessor& inProcessor);
-    ~MainPanel();
+    ~MainPanel() override;
     
 private:
     std::unique_ptr<HeaderPanel> mHeaderPanel;
@@ -39,5 +39,5 @@ private:
     bool keyPressed(KeyPress const& key) override;
     void resizePanelComponents() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(MainPanel)
 };

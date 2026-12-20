@@ -32,7 +32,7 @@ public ThreadPool
 {
 public:
     SampleGridClusterer(OwnedArray<SampleItem, CriticalSection>& inSampleItems);
-    ~SampleGridClusterer();
+    ~SampleGridClusterer() override;
     /**
      Applies the clustering algorithm to the given grid of sample items.
      
@@ -227,5 +227,5 @@ private:
      */
     void setProgressAndStatus(double inProgress, int64 startTime);
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleGridClusterer);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleGridClusterer)
 };

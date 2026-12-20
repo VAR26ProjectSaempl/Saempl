@@ -29,7 +29,7 @@ public:
      @param inSampleLibrary the sample library of the current plugin instance.
      */
     BlomeFileFilterRuleViewPropertyLock(SampleFileFilterRulePropertyLock& inFilterRule, SampleLibrary& inSampleLibrary);
-    ~BlomeFileFilterRuleViewPropertyLock();
+    ~BlomeFileFilterRuleViewPropertyLock() override;
     /**
      @returns the rule linked to the view.
      */
@@ -37,12 +37,11 @@ public:
     
 private:
     std::unique_ptr<ComboBox> mCompareValueComboBox;
-    BlomeStyling::StylingPtr style;
     
     void paint(Graphics& g) override;
     void setComponents() override;
     void resized() override;
     void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewPropertyLock);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewPropertyLock)
 };

@@ -31,7 +31,7 @@ public:
     SampleTablePanel(SaemplAudioProcessor& inProcessor,
                      SampleItemPanel& inSampleItemPanel,
                      AudioPlayer& inAudioPlayer);
-    ~SampleTablePanel();
+    ~SampleTablePanel() override;
     /**
      Selects a random sample in the table view.
      */
@@ -55,5 +55,5 @@ private:
     void resizePanelComponents() override;
     void visibilityChanged() override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleTablePanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleTablePanel)
 };

@@ -49,7 +49,7 @@ public:
                   int inRows,
                   int inColumns,
                   std::vector<std::vector<float>>& inGrid);
-    ~SampleSwapJob();
+    ~SampleSwapJob() override;
     
 private:
     static int const QUANT = 2048;
@@ -167,5 +167,5 @@ private:
     std::vector<int> computeAssignment(std::vector<std::vector<int>>& matrix,
                                        int numDimensions);
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleSwapJob);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleSwapJob)
 };

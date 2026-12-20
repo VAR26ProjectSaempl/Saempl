@@ -200,7 +200,7 @@ private:
         + DIRECTORY_SEPARATOR
         + "DefaultSampleLibrary";
     String mSortingColumnTitle = PROPERTY_NAMES[0];
-    String mLastOpenedLibraryPath = String();;
+    String mLastOpenedLibraryPath = String();
     String mOutputDevice = String();
     bool mSortingDirection = true;
     bool mSampleItemPanelIsVisible = true;

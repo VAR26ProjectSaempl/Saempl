@@ -8,6 +8,7 @@
 
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include <cstddef>
 
 //==============================================================================
 SaemplAudioProcessor::SaemplAudioProcessor()
@@ -195,7 +196,7 @@ void SaemplAudioProcessor::getStateInformation(juce::MemoryBlock& destData)
     stateInfoBody->setAttribute("OutputGain", mOutputGain);
     
     // Storing feature weights
-    for (int fw = 0; fw < mFeatureWeights.size(); fw++)
+    for (size_t fw = 0; fw < mFeatureWeights.size(); fw++)
     {
         String weightName = "FW" + std::to_string(fw);
         stateInfoBody->setAttribute(weightName, mFeatureWeights[fw]);
@@ -344,7 +345,7 @@ void SaemplAudioProcessor::setStateInformation(void const* data, int sizeInBytes
             mVolumeIsNormalised = stateInfoBody->getBoolAttribute("VolumeIsNormalised");
             mOutputGain = stateInfoBody->getDoubleAttribute("OutputGain");
             
-            for (int fw = 0; fw < mFeatureWeights.size(); fw++)
+            for (size_t fw = 0; fw < mFeatureWeights.size(); fw++)
             {
                 String weightName = "FW" + std::to_string(fw);
                 mFeatureWeights[fw] = stateInfoBody->getDoubleAttribute(weightName);

@@ -29,7 +29,7 @@ public:
      @param inSampleLibrary the sample library of the current plugin instance.
      */
     BlomeFileFilterRuleViewKey(SampleFileFilterRuleKey& inFilterRule, SampleLibrary& inSampleLibrary);
-    ~BlomeFileFilterRuleViewKey();
+    ~BlomeFileFilterRuleViewKey() override;
     /**
      @returns the rule linked to the view.
      */
@@ -43,5 +43,5 @@ private:
     void resized() override;
     void comboBoxChanged(ComboBox* comboBoxThatHasChanged) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewKey);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeFileFilterRuleViewKey)
 };

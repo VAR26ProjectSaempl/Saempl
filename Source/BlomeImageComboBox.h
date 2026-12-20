@@ -24,7 +24,7 @@ public:
      */
     BlomeImageComboBox(String const& name,
                        Image const& inImage);
-    ~BlomeImageComboBox();
+    ~BlomeImageComboBox() override;
     
 private:
     BlomeStyling::StylingPtr style;
@@ -32,5 +32,5 @@ private:
     
     void paint(Graphics& g) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeImageComboBox);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeImageComboBox)
 };

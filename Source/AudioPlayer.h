@@ -19,7 +19,7 @@ private Timer
 {
 public:
     AudioPlayer();
-    ~AudioPlayer();
+    ~AudioPlayer() override;
     /**
      @returns the player's audio format manager.
      */
@@ -99,5 +99,5 @@ private:
      */
     void initialiseDefaultDevice();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AudioPlayer);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(AudioPlayer)
 };

@@ -15,6 +15,7 @@
  */
 
 #include "SampleGridClusterer.h"
+#include <cstddef>
 
 SampleGridClusterer::SampleGridClusterer(OwnedArray<SampleItem, CriticalSection>& inSampleItems)
 :
@@ -70,7 +71,7 @@ void SampleGridClusterer::run()
     int gridSize = columns * rows;
     std::vector<std::vector<float>> grid;
     grid.resize(gridSize);
-    for (int pos = 0; pos < grid.size(); pos++)
+    for (size_t pos = 0; pos < grid.size(); pos++)
     {
         grid[pos] = std::vector<float>(numDimensions);
     }
@@ -138,7 +139,7 @@ void SampleGridClusterer::run()
         }
         
         // Apply weights to grid vectors
-        for (int pos = 0; pos < grid.size(); pos++)
+        for (size_t pos = 0; pos < grid.size(); pos++)
         {
             float weight = 1 / weights[pos];
             
@@ -312,10 +313,10 @@ void SampleGridClusterer::copyFeatureVectorsToGrid(std::vector<std::vector<float
                                                    int numDimensions,
                                                    std::vector<float>& weights)
 {
-    for (int pos = 0; pos < grid.size(); pos++)
+    for (size_t pos = 0; pos < grid.size(); pos++)
     {
         std::vector<float>& gridCell = grid[pos];
-        SampleItem* sampleItem = sampleItems.getUnchecked(pos);
+        SampleItem* sampleItem = sampleItems.getUnchecked(static_cast<int>(pos));
         
         if (sampleItem->getCurrentFilePath() != EMPTY_TILE_PATH)
         {

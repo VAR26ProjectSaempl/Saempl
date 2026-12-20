@@ -78,7 +78,7 @@ void BlomeFileFilterRuleViewBase::setComponents()
                                  style->BUTTON_IS_DOWN_ALPHA,
                                  style->COLOUR_SYMBOL_BUTTON);
     mDeleteRuleButton->setTooltip("Delete this filter rule");
-    mDeleteRuleButton->onClick = [this]
+    mDeleteRuleButton->onClick = []
     {
         
     };

@@ -33,7 +33,7 @@ public:
                         SampleLibrary& inSampleLibrary,
                         SampleItemPanel& inSampleItemPanel,
                         AudioPlayer& inAudioPlayer);
-    ~BlomeSampleTileView();
+    ~BlomeSampleTileView() override;
     /**
      @returns the title of the sample item linked to the view.
      */
@@ -73,5 +73,5 @@ private:
     void resized() override;
     void setPlayButton();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeSampleTileView);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeSampleTileView)
 };

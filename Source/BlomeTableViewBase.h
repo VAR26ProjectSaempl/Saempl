@@ -40,7 +40,7 @@ public:
                        SampleItemPanel& inSampleItemPanel,
                        AudioPlayer& inAudioPlayer,
                        SampleItemCollectionType inSampleItemCollectionType);
-    ~BlomeTableViewBase();
+    ~BlomeTableViewBase() override;
     int getNumRows() override;
     /**
      Starts playback of the first of all selected samples.
@@ -101,5 +101,5 @@ protected:
      */
     void editSampleProperties();
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTableViewBase);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(BlomeTableViewBase)
 };

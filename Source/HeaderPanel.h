@@ -35,7 +35,7 @@ public:
      */
     HeaderPanel(SaemplAudioProcessor& inProcessor,
                 CentrePanel& inCentrePanel);
-    ~HeaderPanel();
+    ~HeaderPanel() override;
     bool keyPressed(KeyPress const& key) override;
     
 private:
@@ -86,5 +86,5 @@ private:
      */
     void selectOutputDevice(String inDeviceName);
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HeaderPanel);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(HeaderPanel)
 };

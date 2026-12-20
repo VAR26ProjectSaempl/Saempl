@@ -30,7 +30,7 @@ public ChangeBroadcaster
 {
 public:
     SampleLibrary();
-    ~SampleLibrary();
+    ~SampleLibrary() override;
     /**
      Adds the files and all their children to the sample item collection.
      
@@ -205,5 +205,5 @@ private:
     void reanalyseSampleItem(File const& inFile);
     void changeListenerCallback(ChangeBroadcaster* inSource) override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleLibrary);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleLibrary)
 };

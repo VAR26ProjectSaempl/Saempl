@@ -8,6 +8,7 @@
  */
 
 #include "SampleLibraryManager.h"
+#include <cstddef>
 
 SampleLibraryManager::SampleLibraryManager(OwnedArray<SampleItem, CriticalSection>& inAllSampleItems,
                                            OwnedArray<SampleItem, CriticalSection>& inFavouriteSampleItems,
@@ -466,7 +467,7 @@ void SampleLibraryManager::writeSampleItemToXml(SampleItem * sampleItem, XmlElem
     // Adding feature vector
     std::vector<float> spectralDistribution = sampleItem->getSpectralDistribution();
     
-    for (int d = 0; d < spectralDistribution.size(); d++)
+    for (size_t d = 0; d < spectralDistribution.size(); d++)
     {
         String childName = "SB" + std::to_string(d);
         samplePropertiesXml->setAttribute(childName, spectralDistribution[d]);
@@ -475,7 +476,7 @@ void SampleLibraryManager::writeSampleItemToXml(SampleItem * sampleItem, XmlElem
     // Adding feature vector
     std::vector<float> chromaDistribution = sampleItem->getChromaDistribution();
     
-    for (int d = 0; d < chromaDistribution.size(); d++)
+    for (size_t d = 0; d < chromaDistribution.size(); d++)
     {
         String childName = "CH" + std::to_string(d);
         samplePropertiesXml->setAttribute(childName, chromaDistribution[d]);
@@ -494,7 +495,7 @@ void SampleLibraryManager::writeSampleItemToXml(SampleItem * sampleItem, XmlElem
     // Adding locked properties
     std::set<String> lockedProperties = sampleItem->getLockedProperties();
     
-    for (int p = 0; p < lockedProperties.size(); p++)
+    for (size_t p = 0; p < lockedProperties.size(); p++)
     {
         String childName = "LP" + std::to_string(p);
         samplePropertiesXml->setAttribute(childName, *std::next(lockedProperties.begin(), p));

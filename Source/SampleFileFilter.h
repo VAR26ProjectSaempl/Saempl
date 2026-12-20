@@ -36,7 +36,7 @@ public:
      */
     SampleFileFilter(String const& inDescription,
                      OwnedArray<SampleItem, CriticalSection>& inFilteredSampleItems);
-    ~SampleFileFilter();
+    ~SampleFileFilter() override;
     /**
      Checks if all filter rules apply to the sample item.
      
@@ -94,5 +94,5 @@ private:
     bool isFileSuitable (File const& file) const override;
     bool isDirectorySuitable (File const& file) const override;
     
-    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilter);
+    JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR(SampleFileFilter)
 };

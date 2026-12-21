@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewDynamicRange.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewDynamicRange::BlomeFileFilterRuleViewDynamicRange(SampleFileFilterRuleDynamicRange& inFilterRule,
                                                                          SampleLibrary& inSampleLibrary)

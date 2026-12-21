@@ -8,6 +8,7 @@
  */
 
 #include "BlomeSampleTileView.h"
+#include "SampleLibrary.h"
 
 BlomeSampleTileView::BlomeSampleTileView(SampleItem* inSampleItem,
                                                  SampleLibrary& inSampleLibrary,

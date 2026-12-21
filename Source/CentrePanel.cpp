@@ -8,6 +8,7 @@
  */
 
 #include "CentrePanel.h"
+#include "PluginProcessor.h"
 
 CentrePanel::CentrePanel(SaemplAudioProcessor& inProcessor)
 :

@@ -8,6 +8,7 @@
  */
 
 #include "BlomeSampleGridView.h"
+#include "PluginProcessor.h"
 
 BlomeSampleGridView::BlomeSampleGridView(SaemplAudioProcessor& inProcessor,
                                          SampleItemPanel& inSampleItemPanel,

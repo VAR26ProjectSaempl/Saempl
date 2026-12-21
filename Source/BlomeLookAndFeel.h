@@ -11,6 +11,8 @@
 
 #include "JuceHeader.h"
 
+class SampleLibrary;
+
 /**
  Custom look and feel class for the Saempl audio plugin.
  */

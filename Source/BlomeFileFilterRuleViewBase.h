@@ -14,6 +14,8 @@
 #include "SampleLibrary.h"
 #include "BlomeImageButton.h"
 
+class SampleFileFilterRuleBase;
+
 /**
  The base class for views to the SampleFileFilterRuleBase classes.
  

@@ -13,6 +13,8 @@
 #include "PanelBase.h"
 #include "BlomeStyling.h"
 
+class SampleItem;
+
 class SampleEditorPanel
 :
 public PanelBase,

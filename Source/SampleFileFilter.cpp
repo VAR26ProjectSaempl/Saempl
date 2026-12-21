@@ -8,6 +8,11 @@
  */
 
 #include "SampleFileFilter.h"
+#include "SampleFileFilterRuleBase.h"
+#include "SampleFileFilterRuleComment.h"
+#include "SampleFileFilterRuleKey.h"
+#include "SampleFileFilterRulePropertyLock.h"
+#include "SampleFileFilterRuleTempo.h"
 
 SampleFileFilter::SampleFileFilter(String const& inDesciption, OwnedArray<SampleItem, CriticalSection>& inFilteredSampleItems)
 :

@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewLoudnessDecibel.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewLoudnessDecibel::BlomeFileFilterRuleViewLoudnessDecibel(SampleFileFilterRuleLoudnessDecibel& inFilterRule, SampleLibrary& inSampleLibrary)
 :

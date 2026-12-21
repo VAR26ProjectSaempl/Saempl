@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewTitle.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewTitle::BlomeFileFilterRuleViewTitle(SampleFileFilterRuleTitle& inFilterRule,
                                                            SampleLibrary& inSampleLibrary)

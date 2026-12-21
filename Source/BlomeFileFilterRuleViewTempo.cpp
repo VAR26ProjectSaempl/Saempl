@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewTempo.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewTempo::BlomeFileFilterRuleViewTempo(SampleFileFilterRuleTempo& inFilterRule, SampleLibrary& inSampleLibrary)
 :

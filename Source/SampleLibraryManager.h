@@ -12,7 +12,6 @@
 #include "JuceHeader.h"
 #include "SampleItem.h"
 #include "BlomeHelpers.h"
-#include "SampleAnalysisJob.h"
 #include <random>
 
 /**

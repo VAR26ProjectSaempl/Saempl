@@ -8,6 +8,7 @@
  */
 
 #include "SampleLibraryManager.h"
+#include "SampleAnalysisJob.h"
 #include <cstddef>
 
 SampleLibraryManager::SampleLibraryManager(OwnedArray<SampleItem, CriticalSection>& inAllSampleItems,

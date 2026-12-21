@@ -8,6 +8,8 @@
  */
 
 #include "BlomeTableViewBase.h"
+#include "PluginProcessor.h"
+#include "SampleLibrary.h"
 
 BlomeTableViewBase::BlomeTableViewBase(SaemplAudioProcessor& inProcessor,
                                        SampleItemPanel& inSampleItemPanel,

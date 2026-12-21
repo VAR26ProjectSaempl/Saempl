@@ -8,6 +8,7 @@
  */
 
 #include "SampleFavouritesPanel.h"
+#include "PluginProcessor.h"
 
 SampleFavouritesPanel::SampleFavouritesPanel(SaemplAudioProcessor& inProcessor,
                                              SampleNavigationPanel& inSampleNavigationPanel,

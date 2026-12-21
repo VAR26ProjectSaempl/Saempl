@@ -8,6 +8,8 @@
  */
 
 #include "SampleItemPanel.h"
+#include "PluginProcessor.h"
+#include "SampleLibrary.h"
 
 SampleItemPanel::SampleItemPanel(SaemplAudioProcessor& inProcessor)
 :

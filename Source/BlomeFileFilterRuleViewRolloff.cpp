@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewRolloff.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewRolloff::BlomeFileFilterRuleViewRolloff(SampleFileFilterRuleRolloff& inFilterRule, SampleLibrary& inSampleLibrary)
 :

@@ -8,6 +8,9 @@
  */
 
 #include "HeaderPanel.h"
+#include "BlomeHelpers.h"
+#include "PluginProcessor.h"
+#include "SampleFileFilter.h"
 
 HeaderPanel::HeaderPanel(SaemplAudioProcessor& inProcessor, CentrePanel& inCentrePanel)
 :

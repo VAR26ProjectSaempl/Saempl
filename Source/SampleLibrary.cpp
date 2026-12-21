@@ -8,6 +8,8 @@
  */
 
 #include "SampleLibrary.h"
+#include "SampleFileFilter.h"
+#include "SampleLibraryManager.h"
 
 SampleLibrary::SampleLibrary()
 {

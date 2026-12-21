@@ -8,6 +8,7 @@
  */
 
 #include "SampleGridOptionsPanel.h"
+#include "PluginProcessor.h"
 
 SampleGridOptionsPanel::SampleGridOptionsPanel(SaemplAudioProcessor& inProcessor)
 :

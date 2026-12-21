@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewZeroCrossingRate.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewZeroCrossingRate::BlomeFileFilterRuleViewZeroCrossingRate(SampleFileFilterRuleZeroCrossingRate& inFilterRule, SampleLibrary& inSampleLibrary)
 :

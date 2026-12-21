@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewLoudnessLUFS.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewLoudnessLUFS::BlomeFileFilterRuleViewLoudnessLUFS(SampleFileFilterRuleLoudnessLUFS& inFilterRule, SampleLibrary& inSampleLibrary)
 :

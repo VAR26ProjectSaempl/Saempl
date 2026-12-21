@@ -46,6 +46,16 @@ void SampleGridClusterer::setFeatureWeights(std::vector<float> inFeatureWeights)
     featureWeightsChanged = true;
 }
 
+bool SampleGridClusterer::getSampleItemCollectionChanged()
+{
+    return mSampleItemCollectionChanged;
+}
+
+void SampleGridClusterer::setSampleItemCollectionChanged(bool inCollectionChanged)
+{
+    mSampleItemCollectionChanged = inCollectionChanged;
+}
+
 void SampleGridClusterer::run()
 {
     int64 startTime = Time::currentTimeMillis();

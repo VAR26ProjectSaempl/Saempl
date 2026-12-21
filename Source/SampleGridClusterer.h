@@ -45,6 +45,8 @@ public:
      Sets the collection feature weights.
      */
     void setFeatureWeights(std::vector<float> inFeatureWeights);
+    bool getSampleItemCollectionChanged();
+    void setSampleItemCollectionChanged(bool inCollectionChanged);
     
 private:
     constexpr static float const initialRadiusFactor = 0.5; // Keep <= 0.5 to not waste time
@@ -65,6 +67,7 @@ private:
     int numSwapPositions = maxSwapPositions;
     bool applyWrap = false;
     bool featureWeightsChanged = true;
+    bool mSampleItemCollectionChanged = false;
     
     void extracted();
     

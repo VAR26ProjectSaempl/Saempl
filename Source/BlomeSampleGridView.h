@@ -141,7 +141,6 @@ private:
     Array<int> mSelectedSampleTileIndices = Array<int>();
     OwnedArray<SampleItem, CriticalSection> emptySquares = OwnedArray<SampleItem, CriticalSection>();
     StringArray mAddedSampleFilePaths = String();
-    bool sampleItemCollectionChanged = false;
     int optimalWidth = 0;
     int optimalHeight = 0;
     float currentZoomFactor = 0;

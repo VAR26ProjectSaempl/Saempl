@@ -22,10 +22,8 @@ gridClusterer(inGridClusterer),
 sampleItemPanel(inSampleItemPanel)
 {
     sampleLibrary.addChangeListener(this);
-    addMouseListener(this, true);
-    
-    // Add grid clusterer
     gridClusterer.addChangeListener(this);
+    addMouseListener(this, true);
 }
 
 BlomeSampleGridView::~BlomeSampleGridView()
@@ -37,7 +35,7 @@ BlomeSampleGridView::~BlomeSampleGridView()
 
 void BlomeSampleGridView::clusterGrid()
 {
-    if (!sampleItemCollectionChanged)
+    if (!gridClusterer.getSampleItemCollectionChanged())
     {
         return;
     }
@@ -103,7 +101,7 @@ void BlomeSampleGridView::clusterGrid()
         setupGrid();
     }
     
-    sampleItemCollectionChanged = false;
+    gridClusterer.setSampleItemCollectionChanged(false);
 }
 
 void BlomeSampleGridView::performGridLayout()
@@ -267,7 +265,7 @@ Point<int> BlomeSampleGridView::selectDown()
 
 void BlomeSampleGridView::setReadyForClustering()
 {
-    sampleItemCollectionChanged = true;
+    gridClusterer.setSampleItemCollectionChanged(true);
 }
 
 void BlomeSampleGridView::setupGrid()

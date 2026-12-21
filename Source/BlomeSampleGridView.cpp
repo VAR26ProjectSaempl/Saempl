@@ -11,26 +11,27 @@
 
 BlomeSampleGridView::BlomeSampleGridView(SaemplAudioProcessor& inProcessor,
                                          SampleItemPanel& inSampleItemPanel,
-                                         AudioPlayer& inAudioPlayer)
+                                         AudioPlayer& inAudioPlayer,
+                                         SampleGridClusterer& inGridClusterer)
 :
 currentProcessor(inProcessor),
 sampleLibrary(inProcessor.getSampleLibrary()),
 sampleItems(sampleLibrary.getSampleItems(FILTERED_SAMPLES)),
 audioPlayer(inAudioPlayer),
+gridClusterer(inGridClusterer),
 sampleItemPanel(inSampleItemPanel)
 {
     sampleLibrary.addChangeListener(this);
     addMouseListener(this, true);
     
     // Add grid clusterer
-    mGridClusterer = std::make_unique<SampleGridClusterer>(sampleItems);
-    mGridClusterer->addChangeListener(this);
+    gridClusterer.addChangeListener(this);
 }
 
 BlomeSampleGridView::~BlomeSampleGridView()
 {
     sampleLibrary.removeChangeListener(this);
-    mGridClusterer->removeChangeListener(this);
+    gridClusterer.removeChangeListener(this);
     removeMouseListener(this);
 }
 
@@ -91,11 +92,11 @@ void BlomeSampleGridView::clusterGrid()
     {
         if (currentProcessor.getFeatureWeightsChanged())
         {
-            mGridClusterer->setFeatureWeights(currentProcessor.getFeatureWeights());
+            gridClusterer.setFeatureWeights(currentProcessor.getFeatureWeights());
             currentProcessor.setFeatureWeightsChanged(false);
         }
         
-        mGridClusterer->applyClustering(optimalHeight, optimalWidth, false);
+        gridClusterer.applyClustering(optimalHeight, optimalWidth, false);
     }
     else
     {
@@ -335,7 +336,7 @@ void BlomeSampleGridView::changeListenerCallback(ChangeBroadcaster* source)
         setVisible(false);
         setReadyForClustering();
     }
-    else if (source == &*mGridClusterer)
+    else if (source == &gridClusterer)
     {
         // Refill tile collection
         setupGrid();

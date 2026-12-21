@@ -15,6 +15,7 @@
 #include "SampleGridPanel.h"
 #include "SamplePlanePanel.h"
 #include "SampleItemPanel.h"
+#include "BlomeSampleGridView.h"
 
 /**
  Holds the panels for sample navigation.
@@ -62,6 +63,7 @@ private:
     std::unique_ptr<SampleTablePanel> mSampleTablePanel;
     std::unique_ptr<SampleGridPanel> mSampleGridPanel;
     std::unique_ptr<SamplePlanePanel> mSamplePlanePanel;
+    std::unique_ptr<SampleGridClusterer> mGridClusterer;
     
     void paint(Graphics& g) override;
     void setPanelComponents() override;

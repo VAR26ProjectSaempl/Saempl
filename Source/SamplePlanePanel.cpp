@@ -9,16 +9,14 @@
 
 #include "SamplePlanePanel.h"
 
-SamplePlanePanel::SamplePlanePanel(SaemplAudioProcessor& inProcessor, SampleItemPanel& inSampleItemPanel, AudioPlayer& inAudioPlayer)
+SamplePlanePanel::SamplePlanePanel(SaemplAudioProcessor& inProcessor,
+                                   SampleItemPanel& inSampleItemPanel,
+                                   AudioPlayer& inAudioPlayer,
+                                   SampleGridClusterer& inGridClusterer)
 :
-PanelBase(inProcessor),
-sampleLibrary(currentProcessor.getSampleLibrary()),
-sampleItemPanel(inSampleItemPanel),
-audioPlayer(inAudioPlayer)
+SampleGridPanelBase(inProcessor, inSampleItemPanel, inAudioPlayer, inGridClusterer)
 {
-    setSize(style->SAMPLE_NAVIGATION_PANEL_WIDTH, style->SAMPLE_NAVIGATION_PANEL_HEIGHT);
-    setPanelComponents();
-    setWantsKeyboardFocus(true);
+    
 }
 
 SamplePlanePanel::~SamplePlanePanel()
@@ -28,32 +26,9 @@ SamplePlanePanel::~SamplePlanePanel()
 
 void SamplePlanePanel::paint(Graphics& g)
 {
-    // Set background
-    g.setColour(style->COLOUR_ACCENT_MEDIUM);
-    g.fillRoundedRectangle(getLocalBounds()
-                           .toFloat()
-                           .withTrimmedLeft(style->PANEL_MARGIN * 0.5)
-                           .withTrimmedTop(style->PANEL_MARGIN * 0.25)
-                           .withTrimmedRight(style->PANEL_MARGIN * 0.25)
-                           .withTrimmedBottom(style->PANEL_MARGIN * 0.25),
-                           style->CORNER_SIZE_MEDIUM);
+    SampleGridPanelBase::paint(g);
     
     // Draw Title
-    drawDropShadow(g,
-                   Rectangle<int>(0, 0, getWidth(), 20),
-                   0,
-                   0,
-                   70,
-                   style);
-    g.setColour(style->COLOUR_ACCENT_DARK);
-    g.fillRoundedRectangle(getLocalBounds()
-                           .removeFromTop(style->PANEL_TITLE_HEIGHT)
-                           .withTrimmedLeft(style->PANEL_MARGIN)
-                           .withTrimmedTop(style->PANEL_MARGIN * 0.75)
-                           .withTrimmedRight(style->PANEL_MARGIN * 0.75)
-                           .withTrimmedBottom(style->PANEL_MARGIN * 0.25)
-                           .toFloat(),
-                           style->CORNER_SIZE_MEDIUM);
     g.setFont(style->FONT_MEDIUM_SMALL_BOLD);
     g.setColour(style->COLOUR_PANEL_TITLE_FONT);
     g.drawFittedText("Plane View - "
@@ -61,35 +36,8 @@ void SamplePlanePanel::paint(Graphics& g)
                      + " - " + std::to_string(sampleLibrary.getSampleItems(FILTERED_SAMPLES).size()) + " Samples",
                      style->PANEL_MARGIN * 1.5,
                      0,
-                     getWidth() - style->PANEL_MARGIN * 3,
+                     getWidth() - style->PANEL_MARGIN * 4 - style->PANEL_TITLE_HEIGHT,
                      style->PANEL_TITLE_HEIGHT,
                      Justification::centredLeft,
                      1);
-}
-
-void SamplePlanePanel::setPanelComponents()
-{
-    resizePanelComponents();
-}
-
-void SamplePlanePanel::resizePanelComponents()
-{
-    
-}
-
-void SamplePlanePanel::visibilityChanged()
-{
-    
-}
-
-bool SamplePlanePanel::keyPressed(KeyPress const& key)
-{
-    if (!isShowing())
-    {
-        return false;
-    }
-    
-    // int keyCode = key.getKeyCode();
-    
-    return false;
 }

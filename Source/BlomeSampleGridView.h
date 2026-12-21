@@ -38,7 +38,8 @@ public:
      */
     BlomeSampleGridView(SaemplAudioProcessor& inProcessor,
                         SampleItemPanel& inSampleItemPanel,
-                        AudioPlayer& inAudioPlayer);
+                        AudioPlayer& inAudioPlayer,
+                        SampleGridClusterer& inGridClusterer);
     ~BlomeSampleGridView() override;
     /**
      Clusters the grid by sample item similarity.
@@ -132,14 +133,14 @@ private:
     SampleLibrary& sampleLibrary;
     OwnedArray<SampleItem, CriticalSection>& sampleItems;
     AudioPlayer& audioPlayer;
-    BlomeStyling::StylingPtr style;
+    SampleGridClusterer& gridClusterer;
     std::unique_ptr<Grid> mSampleGrid;
+    BlomeStyling::StylingPtr style;
     SampleItemPanel& sampleItemPanel;
     OwnedArray<BlomeSampleTileView> mSampleTiles = OwnedArray<BlomeSampleTileView>();
     Array<int> mSelectedSampleTileIndices = Array<int>();
     OwnedArray<SampleItem, CriticalSection> emptySquares = OwnedArray<SampleItem, CriticalSection>();
     StringArray mAddedSampleFilePaths = String();
-    std::unique_ptr<SampleGridClusterer> mGridClusterer;
     bool sampleItemCollectionChanged = false;
     int optimalWidth = 0;
     int optimalHeight = 0;

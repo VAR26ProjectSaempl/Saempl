@@ -42,12 +42,15 @@ void SampleNavigationPanel::setPanelComponents()
     mSampleTablePanel = std::make_unique<SampleTablePanel>(currentProcessor, sampleItemPanel, audioPlayer);
     addChildComponent(*mSampleTablePanel);
     
+    // Add grid clusterer for grid/plane panels
+    mGridClusterer = std::make_unique<SampleGridClusterer>(currentProcessor.getSampleLibrary().getSampleItems(FILTERED_SAMPLES));
+    
     // Add sample grid panel
-    mSampleGridPanel = std::make_unique<SampleGridPanel>(currentProcessor, sampleItemPanel, audioPlayer);
+    mSampleGridPanel = std::make_unique<SampleGridPanel>(currentProcessor, sampleItemPanel, audioPlayer, *mGridClusterer);
     addChildComponent(*mSampleGridPanel);
     
     // Add sample plane panel
-    mSamplePlanePanel = std::make_unique<SamplePlanePanel>(currentProcessor, sampleItemPanel, audioPlayer);
+    mSamplePlanePanel = std::make_unique<SamplePlanePanel>(currentProcessor, sampleItemPanel, audioPlayer, *mGridClusterer);
     addChildComponent(*mSamplePlanePanel);
     
     // Set active panel
@@ -145,7 +148,7 @@ void SampleNavigationPanel::selectRandomSample()
         }
         case PANELS_PLANE_PANEL:
         {
-            // Do nothing
+            mSamplePlanePanel->selectRandomSample();
             break;
         }
         default:

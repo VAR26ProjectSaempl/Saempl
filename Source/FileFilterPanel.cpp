@@ -8,6 +8,8 @@
  */
 
 #include "FileFilterPanel.h"
+#include "PluginProcessor.h"
+#include "SampleFileFilter.h"
 
 FileFilterPanel::FileFilterPanel(SaemplAudioProcessor& inProcessor)
 :

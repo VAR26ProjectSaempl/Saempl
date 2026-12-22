@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewChromaFlux.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewChromaFlux::BlomeFileFilterRuleViewChromaFlux(SampleFileFilterRuleChromaFlux& inFilterRule, SampleLibrary& inSampleLibrary)
 :

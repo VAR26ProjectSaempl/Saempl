@@ -8,6 +8,8 @@
 */
 
 #include "SampleFileRenamingPanel.h"
+#include "PluginProcessor.h"
+#include "SampleLibrary.h"
 
 SampleFileRenamingPanel::SampleFileRenamingPanel(SaemplAudioProcessor& inProcessor,
                                                  String inFilePath)

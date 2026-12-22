@@ -48,6 +48,15 @@ file(GLOB SAEMPL_SOURCES CONFIGURE_DEPENDS
 target_sources(Saempl PRIVATE ${SAEMPL_SOURCES})
 source_group(TREE "${CMAKE_CURRENT_SOURCE_DIR}/Source" PREFIX "Source" FILES ${SAEMPL_SOURCES})
 
+# Parse the JUCE headers once instead of in every source file.
+# JUCE's own module sources are compiled into this target too and must not use the PCH.
+target_precompile_headers(Saempl PRIVATE <JuceHeader.h>)
+file(GLOB_RECURSE JUCE_MODULE_SOURCES
+    "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/modules/*.cpp"
+    "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/modules/*.mm"
+    "${CMAKE_CURRENT_SOURCE_DIR}/JUCE/modules/*.c")
+set_source_files_properties(${JUCE_MODULE_SOURCES} PROPERTIES SKIP_PRECOMPILE_HEADERS ON)
+
 # ==================================================================================================
 # Binary resources (accessible via BinaryData::<name>)
 

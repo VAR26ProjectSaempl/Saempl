@@ -8,6 +8,7 @@
 
 #include "PluginProcessor.h"
 #include "PluginEditor.h"
+#include "SampleFileFilter.h"
 #include <cstddef>
 
 //==============================================================================

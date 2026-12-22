@@ -13,18 +13,18 @@
 #include "BlomeStyling.h"
 
 #if JUCE_WINDOWS
-static String const DIRECTORY_SEPARATOR = "\\";
+inline String const DIRECTORY_SEPARATOR = "\\";
 #elif JUCE_MAC || JUCE_LINUX
-static String const DIRECTORY_SEPARATOR = "/";
+inline String const DIRECTORY_SEPARATOR = "/";
 #endif
 
-static String const SAMPLE_LIBRARY_FILE_EXTENSION = ".bslf";
-static String const SAEMPL_DATA_FILE_EXTENSION = ".saempl";
-static String const EMPTY_TILE_PATH = "EMPTYTILE";
-static StringArray const SUPPORTED_AUDIO_FORMATS = StringArray({ ".mp3", ".wav", ".aiff", ".m4a" });
-static String const SUPPORTED_AUDIO_FORMATS_WILDCARD = "*.wav;*.mp3;*.aiff;*.m4a";
-static String const SUPPORTED_AUDIO_FORMATS_EXTENSIONS = ".wav;.mp3;.aiff;.m4a";
-static StringArray const PROPERTY_NAMES = StringArray
+inline String const SAMPLE_LIBRARY_FILE_EXTENSION = ".bslf";
+inline String const SAEMPL_DATA_FILE_EXTENSION = ".saempl";
+inline String const EMPTY_TILE_PATH = "EMPTYTILE";
+inline StringArray const SUPPORTED_AUDIO_FORMATS = StringArray({ ".mp3", ".wav", ".aiff", ".m4a" });
+inline String const SUPPORTED_AUDIO_FORMATS_WILDCARD = "*.wav;*.mp3;*.aiff;*.m4a";
+inline String const SUPPORTED_AUDIO_FORMATS_EXTENSIONS = ".wav;.mp3;.aiff;.m4a";
+inline StringArray const PROPERTY_NAMES = StringArray
 ({
     "Title", // -1
     "Length", // Feature
@@ -43,13 +43,13 @@ static StringArray const PROPERTY_NAMES = StringArray
     "Property Lock", // -1
 });
 // Spectral and chroma distribution
-static int const NUM_ADDITIONAL_FEATURES = 2;
-static int const NUM_NON_FEATURE_PROPERTIES = 4;
-static int const NUM_FEATURES = PROPERTY_NAMES.size() + NUM_ADDITIONAL_FEATURES - NUM_NON_FEATURE_PROPERTIES;
-static int const NUM_CHROMA = 12;
-static int const NUM_SPECTRAL_BANDS = 16;
-static int const LOWER_BPM_LIMIT = 85;
-static int const UPPER_BPM_LIMIT = 170;
+inline constexpr int NUM_ADDITIONAL_FEATURES = 2;
+inline constexpr int NUM_NON_FEATURE_PROPERTIES = 4;
+inline int const NUM_FEATURES = PROPERTY_NAMES.size() + NUM_ADDITIONAL_FEATURES - NUM_NON_FEATURE_PROPERTIES;
+inline constexpr int NUM_CHROMA = 12;
+inline constexpr int NUM_SPECTRAL_BANDS = 16;
+inline constexpr int LOWER_BPM_LIMIT = 85;
+inline constexpr int UPPER_BPM_LIMIT = 170;
 
 enum CompareOperators
 {
@@ -66,21 +66,21 @@ enum NavigationPanelType
     PANELS_GRID_PANEL,
 };
 
-static std::map<NavigationPanelType, String> NAVIGATION_PANEL_TYPE_TO_STRING
+inline std::map<NavigationPanelType, String> NAVIGATION_PANEL_TYPE_TO_STRING
 {
     { PANELS_LIBRARY_PANEL, "PANELS_LIBRARY_PANEL" },
     { PANELS_TABLE_PANEL, "PANELS_TABLE_PANEL" },
     { PANELS_GRID_PANEL, "PANELS_GRID_PANEL"},
 };
 
-static std::map<String, NavigationPanelType> STRING_TO_NAVIGATION_PANEL_TYPE
+inline std::map<String, NavigationPanelType> STRING_TO_NAVIGATION_PANEL_TYPE
 {
     { "PANELS_LIBRARY_PANEL", PANELS_LIBRARY_PANEL },
     { "PANELS_TABLE_PANEL", PANELS_TABLE_PANEL },
     { "PANELS_GRID_PANEL", PANELS_GRID_PANEL },
 };
 
-static std::map<CompareOperators, String> COMPARE_OPERATOR_TO_STRING
+inline std::map<CompareOperators, String> COMPARE_OPERATOR_TO_STRING
 {
     { CompareOperators::CONTAINS, "CONTAINS" },
     { CompareOperators::EQUAL_TO, "EQUAL_TO" },
@@ -88,7 +88,7 @@ static std::map<CompareOperators, String> COMPARE_OPERATOR_TO_STRING
     { CompareOperators::LESS_THAN, "LESS_THAN" },
 };
 
-static std::map<String, CompareOperators> STRING_TO_COMPARE_OPERATORS
+inline std::map<String, CompareOperators> STRING_TO_COMPARE_OPERATORS
 {
     { "CONTAINS", CompareOperators::CONTAINS },
     { "EQUAL_TO", CompareOperators::EQUAL_TO },
@@ -96,13 +96,13 @@ static std::map<String, CompareOperators> STRING_TO_COMPARE_OPERATORS
     { "LESS_THAN", CompareOperators::LESS_THAN },
 };
 
-static float const MINIMUM_LOUDNESS = -300.0;
-static float const MAXIMUM_LOUDNESS = 15.0;
+inline constexpr float MINIMUM_LOUDNESS = -300.0;
+inline constexpr float MAXIMUM_LOUDNESS = 15.0;
 
-static int const NO_KEY_INDEX = 100;
-static int const SAMPLE_TOO_LONG_INDEX = 200;
+inline constexpr int NO_KEY_INDEX = 100;
+inline constexpr int SAMPLE_TOO_LONG_INDEX = 200;
 
-static std::map<int, String> KEY_INDEX_TO_KEY_NAME
+inline std::map<int, String> KEY_INDEX_TO_KEY_NAME
 {
     { 0, "Gb maj/Eb min" },
     { 1, "Db maj/Bb min" },
@@ -120,7 +120,7 @@ static std::map<int, String> KEY_INDEX_TO_KEY_NAME
     { SAMPLE_TOO_LONG_INDEX, "Too long, analyse separately!" },
 };
 
-static std::vector<std::vector<int>> const KEY_PATTERNS = std::vector<std::vector<int>>
+inline std::vector<std::vector<int>> const KEY_PATTERNS = std::vector<std::vector<int>>
 ({
     std::vector<int>({ 6, 8, 10, 11, 1, 3, 5 }), // Gb
     std::vector<int>({ 1, 3, 5, 6, 8, 10, 0 }),  // Db
@@ -137,7 +137,7 @@ static std::vector<std::vector<int>> const KEY_PATTERNS = std::vector<std::vecto
 });
 
 // Grid options preset vectors
-static std::vector<float> const GRID_PRESET_HARMONIC = std::vector<float>
+inline std::vector<float> const GRID_PRESET_HARMONIC = std::vector<float>
 ({
     0.0,  // Length
     0.0,  // Loudness
@@ -154,7 +154,7 @@ static std::vector<float> const GRID_PRESET_HARMONIC = std::vector<float>
     6.0,  // Harmonic Distribution
 });
 
-static std::vector<float> const GRID_PRESET_DRUMS = std::vector<float>
+inline std::vector<float> const GRID_PRESET_DRUMS = std::vector<float>
 ({
     0.0,  // Length
     0.0,  // Loudness
@@ -171,7 +171,7 @@ static std::vector<float> const GRID_PRESET_DRUMS = std::vector<float>
     0.0,  // Harmonic Distribution
 });
 
-static std::vector<float> const GRID_PRESET_MONOPHONIC = std::vector<float>
+inline std::vector<float> const GRID_PRESET_MONOPHONIC = std::vector<float>
 ({
     1.0,  // Length
     0.0,  // Loudness
@@ -188,7 +188,7 @@ static std::vector<float> const GRID_PRESET_MONOPHONIC = std::vector<float>
     1.0,  // Harmonic Distribution
 });
 
-static std::vector<float> const GRID_PRESET_FOLEY = std::vector<float>
+inline std::vector<float> const GRID_PRESET_FOLEY = std::vector<float>
 ({
     0.5,  // Length
     0.0,  // Loudness

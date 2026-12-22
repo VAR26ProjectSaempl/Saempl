@@ -8,6 +8,7 @@
  */
 
 #include "SampleNavigationPanel.h"
+#include "PluginProcessor.h"
 
 SampleNavigationPanel::SampleNavigationPanel(SaemplAudioProcessor& inProcessor,
                                              SampleItemPanel& inSampleItemPanel,

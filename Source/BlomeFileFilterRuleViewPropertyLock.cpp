@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewPropertyLock.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewPropertyLock::BlomeFileFilterRuleViewPropertyLock(SampleFileFilterRulePropertyLock& inFilterRule, SampleLibrary& inSampleLibrary)
 :

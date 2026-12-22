@@ -11,10 +11,9 @@
 
 #include "SampleItem.h"
 #include "BlomeHelpers.h"
-#include "SampleLibraryManager.h"
-#include "SampleFileFilter.h"
-#include "SampleFileFilterRuleTitle.h"
-#include "SampleFileFilterRuleLength.h"
+
+class SampleFileFilter;
+class SampleLibraryManager;
 
 /**
  Manages storage and handling of SampleItems.

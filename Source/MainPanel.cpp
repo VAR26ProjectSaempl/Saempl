@@ -8,6 +8,7 @@
  */
 
 #include "MainPanel.h"
+#include "PluginProcessor.h"
 
 MainPanel::MainPanel(SaemplAudioProcessor& inProcessor)
 :

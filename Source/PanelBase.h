@@ -10,8 +10,9 @@
 #pragma once
 
 #include "JuceHeader.h"
-#include "PluginProcessor.h"
 #include "BlomeStyling.h"
+
+class SaemplAudioProcessor;
 
 /**
  The base class for UI panels.

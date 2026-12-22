@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewSpectralFlux.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewSpectralFlux::BlomeFileFilterRuleViewSpectralFlux(SampleFileFilterRuleSpectralFlux& inFilterRule, SampleLibrary& inSampleLibrary)
 :

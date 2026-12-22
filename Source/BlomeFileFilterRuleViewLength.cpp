@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewLength.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewLength::BlomeFileFilterRuleViewLength(SampleFileFilterRuleLength& inFilterRule,
                                                              SampleLibrary& inSampleLibrary)

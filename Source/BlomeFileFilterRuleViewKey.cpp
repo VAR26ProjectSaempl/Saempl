@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewKey.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewKey::BlomeFileFilterRuleViewKey(SampleFileFilterRuleKey& inFilterRule, SampleLibrary& inSampleLibrary)
 :

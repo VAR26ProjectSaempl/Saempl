@@ -8,6 +8,8 @@
  */
 
 #include "BlomeTableViewNavigation.h"
+#include "PluginProcessor.h"
+#include "SampleLibrary.h"
 
 BlomeTableViewNavigation::BlomeTableViewNavigation(SaemplAudioProcessor& inProcessor,
                                                    SampleItemPanel& inSampleItemPanel,

@@ -8,6 +8,7 @@
  */
 
 #include "BlomeFileFilterRuleViewComment.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewComment::BlomeFileFilterRuleViewComment(SampleFileFilterRuleComment& inFilterRule, SampleLibrary& inSampleLibrary)
 :

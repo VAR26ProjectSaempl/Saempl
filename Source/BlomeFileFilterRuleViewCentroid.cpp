@@ -8,6 +8,8 @@
  */
 
 #include "BlomeFileFilterRuleViewCentroid.h"
+#include "BlomeHelpers.h"
+#include "SampleFileFilter.h"
 
 BlomeFileFilterRuleViewCentroid::BlomeFileFilterRuleViewCentroid(SampleFileFilterRuleCentroid& inFilterRule, SampleLibrary& inSampleLibrary)
 :

@@ -9,7 +9,9 @@
 #pragma once
 
 #include <JuceHeader.h>
-#include "SampleLibrary.h"
+#include "BlomeHelpers.h"
+
+class SampleLibrary;
 
 //==============================================================================
 /**

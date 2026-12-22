@@ -47,6 +47,7 @@ public:
     void setFeatureWeights(std::vector<float> inFeatureWeights);
     bool getSampleItemCollectionChanged();
     void setSampleItemCollectionChanged(bool inCollectionChanged);
+    bool getIsClustering();
     
 private:
     constexpr static float const initialRadiusFactor = 0.5; // Keep <= 0.5 to not waste time
@@ -67,7 +68,8 @@ private:
     int numSwapPositions = maxSwapPositions;
     bool applyWrap = false;
     bool featureWeightsChanged = true;
-    bool mSampleItemCollectionChanged = false;
+    bool sampleItemCollectionChanged = false;
+    bool isClustering = false;
     
     void extracted();
     

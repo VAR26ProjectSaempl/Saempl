@@ -332,7 +332,11 @@ void BlomeSampleGridView::changeListenerCallback(ChangeBroadcaster* source)
     else if (source == &sampleLibrary && !isShowing())
     {
         setVisible(false);
-        setReadyForClustering();
+        
+        if (!gridClusterer.getIsClustering())
+        {
+            setReadyForClustering();
+        }
     }
     else if (source == &gridClusterer)
     {

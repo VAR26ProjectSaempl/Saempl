@@ -48,16 +48,22 @@ void SampleGridClusterer::setFeatureWeights(std::vector<float> inFeatureWeights)
 
 bool SampleGridClusterer::getSampleItemCollectionChanged()
 {
-    return mSampleItemCollectionChanged;
+    return sampleItemCollectionChanged;
 }
 
 void SampleGridClusterer::setSampleItemCollectionChanged(bool inCollectionChanged)
 {
-    mSampleItemCollectionChanged = inCollectionChanged;
+    sampleItemCollectionChanged = inCollectionChanged;
+}
+
+bool SampleGridClusterer::getIsClustering()
+{
+    return isClustering;
 }
 
 void SampleGridClusterer::run()
 {
+    isClustering = true;
     int64 startTime = Time::currentTimeMillis();
     setProgressAndStatus(0.0, startTime);
     
@@ -165,6 +171,8 @@ void SampleGridClusterer::run()
         // Reduce the filter radius
         rad *= getRadiusDecay(rad);
     }
+    
+    isClustering = false;
 }
 
 void SampleGridClusterer::copyFeaturesToVectors()
